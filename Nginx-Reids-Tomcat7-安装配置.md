@@ -38,17 +38,17 @@ Welcome to the nginx-redis-tomcat7 wiki
 ## 3. 配置tomcat7
 * 修改tomcat端口
 * 复制所需jar包至tomcat/lib/目录下
+```
+javolution-5.5.1.jar
 
-`javolution-5.5.1.jar`
+jedis-2.9.0.jar
 
-`jedis-2.9.0.jar`
+memcached-session-manager-2.1.1.jar
 
-`memcached-session-manager-2.1.1.jar`
+memcached-session-manager-tc7-2.1.1.jar
 
-`memcached-session-manager-tc7-2.1.1.jar`
-
-`msm-javolution-serializer-2.1.1.jar`
-
+msm-javolution-serializer-2.1.1.jar
+```
 * 打开 tomcat/conf/context.xml 并添加如下配置
 
 ```
