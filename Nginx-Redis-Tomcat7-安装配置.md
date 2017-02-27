@@ -49,17 +49,18 @@ memcached-session-manager-tc7-2.1.1.jar
 
 msm-javolution-serializer-2.1.1.jar
 ```
+* 包下载可参考[基于tomcat集群非粘性session实现方案.txt](https://svn.code.sf.net/p/dswork/code/Lib/tomcat_session/%E5%9F%BA%E4%BA%8Etomcat%E9%9B%86%E7%BE%A4%E9%9D%9E%E7%B2%98%E6%80%A7session%E5%AE%9E%E7%8E%B0%E6%96%B9%E6%A1%88.txt)
 * 打开 tomcat/conf/context.xml 并添加如下配置
 
 ```
 <Manager className="de.javakaffee.web.msm.MemcachedBackupSessionManager"
-            memcachedNodes="redis://127.0.0.1:6379"
-             sticky="false"
-             lockingMode="auto"
-             sessionBackupAsync="false"
-             sessionBackupTimeout="100"
-             requestUriIgnorePattern=".*\.(png|gif|jpg|css|js|ico|eot|svg|ttf|woff)$"
-             transcoderFactoryClass="de.javakaffee.web.msm.serializer.javolution.JavolutionTranscoderFactory"/>
+         memcachedNodes="redis://127.0.0.1:6379"
+         sticky="false"
+         lockingMode="auto"
+         sessionBackupAsync="false"
+         sessionBackupTimeout="100"
+         requestUriIgnorePattern=".*\.(png|gif|jpg|css|js|ico|eot|svg|ttf|woff)$"
+         transcoderFactoryClass="de.javakaffee.web.msm.serializer.javolution.JavolutionTranscoderFactory"/>
 ```
 
 ## 4. 配置nginx
