@@ -63,7 +63,7 @@ msm-javolution-serializer-2.1.1.jar
          transcoderFactoryClass="de.javakaffee.web.msm.serializer.javolution.JavolutionTranscoderFactory"/>
 ```
 
-## 4. 配置nginx
+## 4. 配置nginx.conf
 ```
 
 #user  nobody;
