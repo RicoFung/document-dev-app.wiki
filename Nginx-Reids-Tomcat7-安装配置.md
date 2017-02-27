@@ -30,6 +30,7 @@ Welcome to the nginx-redis-tomcat7 wiki
 * `# make`
 * `# cd /home/nginx/redis-x.x.xx/src/`            **_解压redis 至 /home/nginx/ 目录下_**
 * `# ./redis-server`                              **_启动redis_**
+* **打开新的shell窗口**
 * `# ./redis-cli`                                 **_查看 redis 是否启动？_**
 * `127.0.0.1:6379> ping`
 * `PONG`                                          **_说明 redis 启动成功_**
