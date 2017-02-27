@@ -36,7 +36,7 @@ Welcome to the nginx-redis-tomcat7 wiki
 * `PONG`                                          **_说明 redis 启动成功_**
 
 ## 3. 配置tomcat7
-* 修改tomcat端口
+* 修改各个tomcat端口，不再详述
 * 复制所需jar包至tomcat/lib/目录下
 ```
 javolution-5.5.1.jar
