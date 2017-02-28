@@ -11,13 +11,15 @@ Welcome to the nginx-redis-tomcat7 wiki
 * [下载nginx](http://nginx.org/en/download.html)
 * [下载pcre](http://pcre.org/)
 * [下载zlib](http://www.zlib.net/)
+* [下载openssl](https://www.openssl.org/source/)
 * `# tar -zxvf nginx-1.xx.xx.tar.gz -C /home/nginx/`     **_解压nginx 至 /home/nginx/ 目录下_**
 * `# tar -zxvf pcre-8.xx.xx.tar.gz -C /home/nginx/`      **_解压pcre 至 /home/nginx/ 目录下_**
 * `# tar -zxvf zlib-1.xx.xx.tar.gz -C /home/nginx/`      **_解压zlib 至 /home/nginx/ 目录下_**
+* `# tar -zxvf openssl-1.xx.xx.tar.gz -C /home/nginx/`   **_解压openssl 至 /home/nginx/ 目录下_**
 * `# cd nginx-1.xx.xx` _进入安装目录_
-* `# ./configure --prefix=/usr/local/nginx --with-zlib=../zlib-1.2.11 --with-pcre=../pcre-8.40`      **_指定安装到/usr/local/nginx目录下，可用./configure –help查看需要哪些编译参数_**
-* `# mark`
-* `# mark install`
+* `# ./configure --prefix=/usr/local/nginx --with-http_stub_status_module --with-http_ssl_module --with-http_sub_module --with-zlib=../zlib-1.2.11 --with-pcre=../pcre-8.40 --with-openssl=../openssl-1.1.0e`      **_指定安装到/usr/local/nginx目录下，可用./configure –help查看需要哪些编译参数_**
+* `# make`
+* `# make install`
 * `# ll /usr/local/nginx/`                **_查看是否安装成功_**
 * `# /usr/local/nginx/sbin/nginx –t`      **_测试Nginx配置文件是否正确_**
 * `# /usr/local/nginx/sbin/nginx`         **_启动Nginx_**
@@ -85,6 +87,7 @@ http {
     include       mime.types;
     default_type  application/octet-stream;
 
+    # 负载分流配置
     upstream tomcat_server {
         server localhost:9090 weight=1;
         server localhost:9191 weight=1;
@@ -112,12 +115,18 @@ http {
 
         #access_log  logs/host.access.log  main;
 
+        # web项目配置
         location / {
             root   /webapps/paper;
             index  index.html index.htm index.jsp;
             proxy_pass http://tomcat_server;
         }
 
+        # 页面状态监控，通过http://ip/nginx_status访问
+        location /nginx_status {
+            stub_status on;
+            access_log off;
+        }
         #error_page  404              /404.html;
 
         # redirect server error pages to the static page /50x.html
