@@ -203,6 +203,13 @@ http {
 
 ## 5. nginx status详解
 ```
+# curl http://127.0.0.1/nginx_status
+Active connections: 11921 
+server accepts handled requests
+ 11989 11989 11991 
+Reading: 0 Writing: 7 Waiting: 42
+```
+```
 active connections – 活跃的连接数量
 server accepts handled requests — 总共处理了11989个连接 , 成功创建11989次握手, 总共处理了11991个请求
 reading — 读取客户端的连接数.
