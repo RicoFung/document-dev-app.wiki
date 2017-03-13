@@ -13,7 +13,8 @@
 * `$ gradle build` **_输入命令，编译源码为war_**
 * 将war部署至tomcat/webapps目录下，并启动tomcat
 * 浏览器输入`http://localhost:8080/cas-server-webapp-5.x.x/login`，即可访问
-* 实际情况，CAS要求通过https进行访问，因此需要为cas-server所在Tomcat配置CA证书，生成CA证书见[此处](https://github.com/RexFun/Documents/wiki/keytool-%E7%94%9F%E6%88%90CA%E8%AF%81%E4%B9%A6)
+* 实际情况，CAS要求通过https进行访问，因此需要为cas-server所在Tomcat配置CA证书，生成CA证书见[keytool 生成CA证书
+](https://github.com/RexFun/Documents/wiki/keytool-%E7%94%9F%E6%88%90CA%E8%AF%81%E4%B9%A6)
 ```
 <Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol"
                keystoreFile="/Users/mac373/dev/Cas/key/cas.keystore"
