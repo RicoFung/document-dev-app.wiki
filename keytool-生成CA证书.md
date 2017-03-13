@@ -5,4 +5,6 @@
 `$ keytool -export -file cas.crt -alias cas -keystore cas.keystore`
 
 ## 3. 客户端导入证书
-`$ keytool -importcert -alias cas -file cas.crt -keystore "${JAVA_HOME}/jre/lib/security/cacerts" -storepass changeit`
+```
+$ keytool -importcert -alias cas -file cas.crt -keystore "${JAVA_HOME}/jre/lib/security/cacerts" -storepass changeit
+```
