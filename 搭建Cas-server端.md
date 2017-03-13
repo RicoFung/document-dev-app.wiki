@@ -8,7 +8,7 @@
 ## 2. 下载并安装gradle
 * [下载地址](https://gradle.org/releases)
 
-## 3. 编译与部署cas-server
+## 3. 编译与部署Cas server
 * 解压cas-5.x.x.zip后，进入webapp/cas-server-webapp 目录
 * `$ gradle build` **_输入命令，编译源码为war_**
 * 将war部署至tomcat/webapps目录下，并启动tomcat
