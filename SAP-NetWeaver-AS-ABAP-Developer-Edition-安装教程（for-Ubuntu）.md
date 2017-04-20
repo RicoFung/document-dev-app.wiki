@@ -27,4 +27,4 @@ English – SAP AS ABAP requires that you configure English (LANG=en_US.UTF-8) a
 ## 3. 安装libaio
 `# apt-get install libaio1 libaio-dev`
 ## 4. 安装(约10分钟)
-`./install.sh -h sapServerTest`
+`# ./install.sh -h sapServerTest`
