@@ -33,3 +33,10 @@ English – SAP AS ABAP requires that you configure English (LANG=en_US.UTF-8) a
 安装成功后提示：
 Installation of NPL successful
 ```
+## 5. 启动/关闭sap
+```
+# su npladm
+
+# startsap
+# stopsap
+```
