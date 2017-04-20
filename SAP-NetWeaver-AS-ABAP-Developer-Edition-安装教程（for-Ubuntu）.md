@@ -40,3 +40,11 @@ Installation of NPL successful
 # startsap
 # stopsap
 ```
+```
+若 SAP GUI 登录时，报错:System Call connect Error No 61 'Connection refused', 则需要关闭防火墙，重启linux，再重启SAP SERVER
+```
+## 6. SAP GUI 登录
+专家模式下输入：
+```
+conn=/H/192.168.9.14/S/3200
+```
