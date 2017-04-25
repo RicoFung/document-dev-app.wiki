@@ -26,14 +26,16 @@ English – SAP AS ABAP requires that you configure English (LANG=en_US.UTF-8) a
 `# apt-get install csh`
 ## 3. 安装libaio
 `# apt-get install libaio1 libaio-dev`
-## 4. 安装(约10分钟)
+## 4. 安装uuidd
+* [https://blogs.sap.com/2015/09/11/sap-netweaver-as-abap-740-sp8-developer-edition-to-download-a-step-by-step-guide-for-linux-newbies/](https://blogs.sap.com/2015/09/11/sap-netweaver-as-abap-740-sp8-developer-edition-to-download-a-step-by-step-guide-for-linux-newbies/)
+## 5. 安装(约10分钟)
 ```
 # ./install.sh -h sapServerTest
 
 安装成功后提示：
 Installation of NPL successful
 ```
-## 5. 启动/关闭sap
+## 6. 启动/关闭sap
 ```
 # su npladm
 
@@ -43,7 +45,7 @@ Installation of NPL successful
 ```
 若 SAP GUI 登录时，报错:System Call connect Error No 61 'Connection refused', 则需要关闭防火墙，重启linux，再重启SAP SERVER
 ```
-## 6. SAP GUI 登录
+## 7. SAP GUI 登录
 专家模式下输入：
 ```
 conn=/H/192.168.9.14/S/3200
