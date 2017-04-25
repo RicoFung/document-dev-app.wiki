@@ -28,9 +28,29 @@ English – SAP AS ABAP requires that you configure English (LANG=en_US.UTF-8) a
 `# apt-get install libaio1 libaio-dev`
 ## 4. 安装uuidd
 * [https://blogs.sap.com/2015/09/11/sap-netweaver-as-abap-740-sp8-developer-edition-to-download-a-step-by-step-guide-for-linux-newbies/](https://blogs.sap.com/2015/09/11/sap-netweaver-as-abap-740-sp8-developer-edition-to-download-a-step-by-step-guide-for-linux-newbies/)
+* 链接中关于uuidd的安装步骤有坑：
+* 坑1
+```
+# sudo update-rc.d uuid defaults
+update-rc.d: /etc/init.d/uuid: file does not exist
+```
+* 坑2
+```
+# sudo uuidd
+Failed to open/create /var/run/uuidd/uuidd.pid: No such file or directory
+```
+* 解决办法：
+```
+# sudo apt-get install uuid
+# cd /var/run
+# mkdir uuidd
+# cd /usr/sbin
+# sudo uuidd
+uuidd daemon already running at pid 7863
+```
 ## 5. 安装(约10分钟)
 ```
-# ./install.sh -h sapServerTest
+# ./install.sh -h sapServerTest（/etc/hosts 自定义）
 
 安装成功后提示：
 Installation of NPL successful
