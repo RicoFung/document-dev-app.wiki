@@ -24,3 +24,124 @@
 ```
 * 重启tomcat
 * 浏览器输入`https://localhost:8443/cas-server-webapp-5.0.2/login`，即可访问
+
+## 4. application.porperties
+```
+##
+# CAS Server Context Configuration
+#
+server.context-path=/cas
+server.port=18443
+
+server.ssl.key-store=/Users/mac373/dev/Cas/key/cas.keystore
+server.ssl.key-store-password=888888
+server.ssl.key-password=888888
+server.max-http-header-size=2097152
+server.max-http-post-size=2097152
+server.use-forward-headers=true
+
+# server.ssl.ciphers=
+# server.ssl.client-auth=
+# server.ssl.enabled=
+# server.ssl.key-alias=
+# server.ssl.key-store-provider=
+# server.ssl.key-store-type=
+# server.ssl.protocol=
+# server.ssl.trust-store=
+# server.ssl.trust-store-password=
+# server.ssl.trust-store-provider=
+# server.ssl.trust-store-type=
+        
+#server.tomcat.basedir=build/tomcat
+#server.tomcat.accesslog.enabled=true
+#server.tomcat.accesslog.pattern=%t %a "%r" %s (%D ms)
+#server.tomcat.accesslog.suffix=.log
+#server.tomcat.max-threads=5
+#server.tomcat.port-header=X-Forwarded-Port
+#server.tomcat.protocol-header=X-Forwarded-Proto
+#server.tomcat.protocol-header-https-value=https
+#server.tomcat.remote-ip-header=X-FORWARDED-FOR
+#server.tomcat.uri-encoding=UTF-8
+server.error.include-stacktrace=ALWAYS
+        
+spring.http.encoding.charset=UTF-8
+spring.http.encoding.enabled=true
+spring.http.encoding.force=true
+
+##
+# CAS Cloud Bus Configuration
+#
+spring.cloud.bus.enabled=false
+# spring.cloud.bus.refresh.enabled=true
+# spring.cloud.bus.env.enabled=true
+# spring.cloud.bus.destination=CasCloudBus
+# spring.cloud.bus.ack.enabled=true
+
+endpoints.enabled=true
+endpoints.sensitive=true
+management.context-path=/status
+endpoints.restart.enabled=false
+endpoints.shutdown.enabled=false
+
+
+##
+# CAS Web Application Session Configuration
+#
+server.session.timeout=300
+server.session.cookie.http-only=true
+server.session.tracking-modes=COOKIE
+
+##
+# CAS Thymeleaf View Configuration
+#
+spring.thymeleaf.encoding=UTF-8
+spring.thymeleaf.cache=false
+spring.thymeleaf.mode=HTML
+##
+# CAS Log4j Configuration
+#
+# logging.config=file:/etc/cas/log4j2.xml
+server.context-parameters.isLog4jAutoInitializationDisabled=true
+
+##
+# CAS AspectJ Configuration
+#
+spring.aop.auto=true
+spring.aop.proxy-target-class=true
+
+##
+# CAS Authentication Credentials
+# cas.authn.accept.users=casuser::Mellon
+# == Basic database connection pool configuration ==
+cas.authn.jdbc.query[0].sql=SELECT tc_password FROM sys.tb_user WHERE tc_code=?
+cas.authn.jdbc.query[0].healthQuery=SELECT 1 FROM SYS.TB_USER
+cas.authn.jdbc.query[0].isolateInternalQueries=false
+#cas.authn.jdbc.query[0].url=jdbc:mysql://10.12.42.61:3306/sys
+cas.authn.jdbc.query[0].url=jdbc:mysql://10.12.42.61:3306/sys?useUnicode=true&characterEncoding=utf8&allowMultiQueries=true&autoReconnect=true
+cas.authn.jdbc.query[0].failFast=true
+cas.authn.jdbc.query[0].isolationLevelName=ISOLATION_READ_COMMITTED
+cas.authn.jdbc.query[0].dialect=org.hibernate.dialect.MySQLDialect
+cas.authn.jdbc.query[0].leakThreshold=10
+cas.authn.jdbc.query[0].propagationBehaviorName=PROPAGATION_REQUIRED
+cas.authn.jdbc.query[0].batchSize=1
+cas.authn.jdbc.query[0].user=sys
+cas.authn.jdbc.query[0].ddlAuto=create-drop
+cas.authn.jdbc.query[0].maxAgeDays=180
+cas.authn.jdbc.query[0].password=sys
+cas.authn.jdbc.query[0].autocommit=false
+cas.authn.jdbc.query[0].driverClass=com.mysql.cj.jdbc.Driver
+cas.authn.jdbc.query[0].idleTimeout=5000
+# cas.authn.jdbc.query[0].credentialCriteria=
+
+cas.authn.jdbc.query[0].passwordEncoder.type=DEFAULT
+cas.authn.jdbc.query[0].passwordEncoder.characterEncoding=UTF-8
+cas.authn.jdbc.query[0].passwordEncoder.encodingAlgorithm=MD5
+#cas.authn.jdbc.query[0].passwordEncoder.secret=
+cas.authn.jdbc.query[0].passwordEncoder.strength=32
+
+## 
+# log
+logging.level.org.apereo=DEBUG
+
+```
+补充说明：CAS 5.0.X 登录密码经MD5加密后为小写字符串，登录验证时区分大小写，估初始化用户密码加密MD5时,必须转换为小写MD5字符串！
