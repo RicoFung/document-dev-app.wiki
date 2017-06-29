@@ -150,8 +150,8 @@ logging.level.org.apereo=DEBUG
 ```
 java.io.FileNotFoundException: cas.log (Permission denied) 
 ```
-原因：log4j.xml配置的默认路径/etc/cas/logs，tomcat用户没有访问权限。
-解决：修改log4j.xml配置中的<RollingFile>的fileName属性
+* 原因：log4j.xml配置的默认路径/etc/cas/logs，tomcat用户没有访问权限。
+* 解决：修改log4j.xml配置中的<RollingFile>的fileName属性
 ```
         <RollingFile name="file" fileName="/Users/mac373/Dev/apache-tomcat-8.5.11-18080/logs/cas.log" append="true"
                      filePattern="cas-%d{yyyy-MM-dd-HH}-%i.log">
