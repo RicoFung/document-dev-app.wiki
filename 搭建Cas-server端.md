@@ -145,3 +145,40 @@ logging.level.org.apereo=DEBUG
 
 ```
 补充说明：CAS 5.0.X 登录密码经MD5加密后为小写字符串，登录验证时区分大小写，估初始化用户密码加密MD5时,必须转换为小写MD5字符串！
+
+## 5. 异常说明
+```
+java.io.FileNotFoundException: cas.log (Permission denied) 
+```
+原因：log4j.xml配置的默认路径/etc/cas/logs，tomcat用户没有访问权限。
+解决：修改log4j.xml配置中的<RollingFile>的fileName属性
+```
+        <RollingFile name="file" fileName="/Users/mac373/Dev/apache-tomcat-8.5.11-18080/logs/cas.log" append="true"
+                     filePattern="cas-%d{yyyy-MM-dd-HH}-%i.log">
+            <PatternLayout pattern="%d %p [%c] - &lt;%m&gt;%n"/>
+            <Policies>
+                <OnStartupTriggeringPolicy />
+                <SizeBasedTriggeringPolicy size="10 MB"/>
+                <TimeBasedTriggeringPolicy />
+            </Policies>
+        </RollingFile>
+        <RollingFile name="auditlogfile" fileName="/Users/mac373/Dev/apache-tomcat-8.5.11-18080/logs/cas_audit.log" append="true"
+                     filePattern="cas_audit-%d{yyyy-MM-dd-HH}-%i.log">
+            <PatternLayout pattern="%d %p [%c] - %m%n"/>
+            <Policies>
+                <OnStartupTriggeringPolicy />
+                <SizeBasedTriggeringPolicy size="10 MB"/>
+                <TimeBasedTriggeringPolicy />
+            </Policies>
+        </RollingFile>
+
+        <RollingFile name="perfFileAppender" fileName="/Users/mac373/Dev/apache-tomcat-8.5.11-18080/logs/perfStats.log" append="true"
+                     filePattern="perfStats-%d{yyyy-MM-dd-HH}-%i.log">
+            <PatternLayout pattern="%m%n"/>
+            <Policies>
+                <OnStartupTriggeringPolicy />
+                <SizeBasedTriggeringPolicy size="10 MB"/>
+                <TimeBasedTriggeringPolicy />
+            </Policies>
+        </RollingFile>
+```
