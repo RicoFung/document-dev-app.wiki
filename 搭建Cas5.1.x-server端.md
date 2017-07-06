@@ -2,17 +2,27 @@
 * jdk 1.8
 * tomcat8
 
-## 1. 下载CAS源码
-* [下载地址](https://github.com/apereo/cas/releases)
+## 1. 下载 cas-gradle-overlay-template
+* [下载地址](https://github.com/apereo/cas-gradle-overlay-template.git)
 
 ## 2. 下载并安装gradle
 * [下载地址](https://gradle.org/releases)
 
 ## 3. 编译与部署Cas server
-* 解压cas-5.x.x.zip后，进入webapp/cas-server-webapp 目录
-* `$ gradle build` **_输入命令，编译源码为war, 在webapp/cas-server-webapp/build/libs/目录下_**
+* 修改 cas-gradle-overlay-template-master/cas/build.gradle 文件中的dependencies
+```
+dependencies {
+    compile "org.apereo.cas:cas-server-webapp:${project.'cas.version'}@war"
+    compile "org.apereo.cas:cas-server-support-json-service-registry:${project.'cas.version'}"
+    compile "org.apereo.cas:cas-server-support-jdbc-drivers:${project.'cas.version'}"
+    compile "org.apereo.cas:cas-server-support-jdbc:${project.'cas.version'}"
+    compile "mysql:mysql-connector-java:6.0.6"
+}
+```
+* 解压后，进入 cas-gradle-overlay-template-master 目录
+* `$ gradle build` **_输入命令，编译源码为war, 在cas-gradle-overlay-template-master/cas/build/libs/目录下_**
 * 将war部署至tomcat/webapps目录下，并启动tomcat
-* 浏览器输入`http://localhost:8080/cas-server-webapp-5.x.x/login`，即可访问
+* 浏览器输入`http://localhost:8080/cas/login`，即可访问
 * Cas server默认的安全认证是基于https协议的，这就要求在应用程序和CAS Server端配置SSL，生成CA证书见[keytool 生成CA证书
 ](https://github.com/RexFun/Documents/wiki/keytool-%E7%94%9F%E6%88%90CA%E8%AF%81%E4%B9%A6)
 ```
@@ -23,7 +33,7 @@
                clientAuth="false" sslProtocol="TLS" />
 ```
 * 重启tomcat
-* 浏览器输入`https://localhost:8443/cas-server-webapp-5.0.2/login`，即可访问
+* 浏览器输入`https://localhost:8443/cas/login`，即可访问
 
 ## 4. application.porperties
 ```
