@@ -186,7 +186,22 @@ logging.level.org.apereo=DEBUG
 ```
 补充说明：CAS 5.1.X 登录密码经MD5加密后为小写字符串，登录验证时区分大小写，估初始化用户密码加密MD5时,必须转换为小写MD5字符串！
 
-## 5. 异常说明
+## 5. 修改HTTPSandIMAPS-10000001.json 配置
+```
+{
+  "@class" : "org.apereo.cas.services.RegexRegisteredService",
+  "serviceId" : "^(https|imaps|http)://.*",
+  "name" : "HTTPS and IMAPS",
+  "id" : 10000001,
+  "description" : "This service definition authorizes all application urls that support HTTPS and IMAPS protocols.",
+  "evaluationOrder" : 1,
+  "attributeReleasePolicy" : {
+    "@class" : "org.apereo.cas.services.ReturnAllAttributeReleasePolicy"
+  }
+}
+```
+
+## 6. 异常说明
 ```
 java.io.FileNotFoundException: cas.log (Permission denied) 
 ```
