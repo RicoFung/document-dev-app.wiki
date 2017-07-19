@@ -219,6 +219,7 @@ cas.authn.attributeRepository.jdbc[0].failFast=true
  cas.audit.jdbc.pool.minSize=6
  cas.audit.jdbc.pool.maxSize=18
  cas.audit.jdbc.pool.maxWait=2000
+
 ## 
 # log
 logging.level.org.apereo=DEBUG
