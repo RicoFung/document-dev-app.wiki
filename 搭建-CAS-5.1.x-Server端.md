@@ -16,6 +16,7 @@ dependencies {
     compile "org.apereo.cas:cas-server-support-json-service-registry:${project.'cas.version'}"
     compile "org.apereo.cas:cas-server-support-jdbc-drivers:${project.'cas.version'}"
     compile "org.apereo.cas:cas-server-support-jdbc:${project.'cas.version'}"
+    compile "org.apereo.cas:cas-server-support-audit-jdbc:${project.'cas.version'}"
     compile "mysql:mysql-connector-java:6.0.6"
 }
 ```
@@ -179,6 +180,33 @@ cas.authn.attributeRepository.jdbc[0].propagationBehaviorName=PROPAGATION_REQUIR
 cas.authn.attributeRepository.jdbc[0].batchSize=1
 cas.authn.attributeRepository.jdbc[0].healthQuery=SELECT 1
 cas.authn.attributeRepository.jdbc[0].failFast=true
+
+##
+# Database Audits
+#
+ cas.audit.jdbc.healthQuery=
+ cas.audit.jdbc.isolateInternalQueries=false
+ cas.audit.jdbc.url=jdbc:mysql://10.12.42.61:3306/sys?useUnicode=true&characterEncoding=utf8&allowMultiQueries=true&autoReconnect=true
+ cas.audit.jdbc.failFast=true
+ cas.audit.jdbc.isolationLevelName=ISOLATION_READ_COMMITTED
+ cas.audit.jdbc.dialect=org.hibernate.dialect.MySQLDialect
+ cas.audit.jdbc.leakThreshold=10
+ cas.audit.jdbc.propagationBehaviorName=PROPAGATION_REQUIRED
+ cas.audit.jdbc.batchSize=1
+ cas.audit.jdbc.user=sys
+ cas.audit.jdbc.ddlAuto=update
+ cas.audit.jdbc.maxAgeDays=180
+ cas.audit.jdbc.password=sys
+ cas.audit.jdbc.autocommit=false
+ cas.audit.jdbc.driverClass=com.mysql.cj.jdbc.Driver
+ cas.audit.jdbc.idleTimeout=5000
+# cas.audit.jdbc.dataSourceName=
+# cas.audit.jdbc.dataSourceProxy=false
+
+ cas.audit.jdbc.pool.suspension=false
+ cas.audit.jdbc.pool.minSize=6
+ cas.audit.jdbc.pool.maxSize=18
+ cas.audit.jdbc.pool.maxWait=2000
 ## 
 # log
 logging.level.org.apereo=DEBUG
