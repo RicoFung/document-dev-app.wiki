@@ -183,6 +183,18 @@ cas.authn.attributeRepository.jdbc[0].failFast=true
 
 ##
 # Database Audits
+# 保存登录日志，需要建表（MYSQL）
+# CREATE TABLE `com_audit_trail` (
+#  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+#  `AUD_USER` varchar(100) DEFAULT NULL,
+#  `AUD_CLIENT_IP` varchar(15) DEFAULT NULL,
+#  `AUD_SERVER_IP` varchar(15) DEFAULT NULL,
+#  `AUD_RESOURCE` varchar(100) DEFAULT NULL,
+#  `AUD_ACTION` varchar(100) DEFAULT NULL,
+#  `APPLIC_CD` varchar(5) DEFAULT NULL,
+#  `AUD_DATE` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+#  PRIMARY KEY (`id`)
+# )
 #
  cas.audit.jdbc.healthQuery=
  cas.audit.jdbc.isolateInternalQueries=false
