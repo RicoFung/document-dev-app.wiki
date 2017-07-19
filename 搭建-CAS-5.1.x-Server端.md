@@ -19,8 +19,8 @@ dependencies {
     compile "mysql:mysql-connector-java:6.0.6"
 }
 ```
-* 解压后，进入 cas-gradle-overlay-template-master 目录
-* `$ gradle build` **_输入命令，编译源码为war, 在cas-gradle-overlay-template-master/cas/build/libs/目录下_**
+* 解压后，进入 cas-gradle-overlay-template-master/cas/ 目录
+* `$ sudo gradle clean build` **_输入命令，编译源码为war, 在cas-gradle-overlay-template-master/cas/build/libs/目录下_**
 * 将war部署至tomcat/webapps目录下，并启动tomcat
 * 浏览器输入`http://localhost:8080/cas/login`，即可访问
 * Cas server默认的安全认证是基于https协议的，这就要求在应用程序和CAS Server端配置SSL，生成CA证书见[keytool 生成CA证书
