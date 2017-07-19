@@ -75,6 +75,7 @@ server.error.include-stacktrace=ALWAYS
 spring.http.encoding.charset=UTF-8
 spring.http.encoding.enabled=true
 spring.http.encoding.force=true
+
 ##
 # CAS Cloud Bus Configuration
 #
@@ -95,28 +96,33 @@ management.add-application-context-header=false
 security.basic.authorize-mode=role
 security.basic.enabled=false
 security.basic.path=/cas/status/**
+
 ##
 # CAS Web Application Session Configuration
 #
 server.session.timeout=300
 server.session.cookie.http-only=true
 server.session.tracking-modes=COOKIE
+
 ##
 # CAS Thymeleaf View Configuration
 #
 spring.thymeleaf.encoding=UTF-8
 spring.thymeleaf.cache=true
 spring.thymeleaf.mode=HTML
+
 ##
 # CAS Log4j Configuration
 #
 # logging.config=file:/etc/cas/log4j2.xml
 server.context-parameters.isLog4jAutoInitializationDisabled=true
+
 ##
 # CAS AspectJ Configuration
 #
 spring.aop.auto=true
 spring.aop.proxy-target-class=true
+
 ##
 # CAS Authentication Credentials
 #
@@ -184,6 +190,7 @@ cas.authn.attributeRepository.jdbc[0].failFast=true
 ##
 # Database Audits
 # 保存登录日志，需要建表（MYSQL）
+#
 # CREATE TABLE `com_audit_trail` (
 #  `id` bigint(20) NOT NULL AUTO_INCREMENT,
 #  `AUD_USER` varchar(100) DEFAULT NULL,
@@ -222,6 +229,7 @@ cas.authn.attributeRepository.jdbc[0].failFast=true
 
 ## 
 # log
+#
 logging.level.org.apereo=DEBUG
 
 ```
