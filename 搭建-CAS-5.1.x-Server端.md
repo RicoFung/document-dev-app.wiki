@@ -38,8 +38,9 @@ dependencies {
 
 ## 4. application.porperties
 ```
-# CAS Server Context Configuration
-#
+# ======================================================
+# ==         CAS Server Context Configuration         ==
+# ======================================================
 server.context-path=/cas
 server.port=18443
         
@@ -76,9 +77,9 @@ spring.http.encoding.charset=UTF-8
 spring.http.encoding.enabled=true
 spring.http.encoding.force=true
 
-##
-# CAS Cloud Bus Configuration
-#
+# ======================================================
+# ==          CAS Cloud Bus Configuration             == 
+# ======================================================
 spring.cloud.bus.enabled=false
 # spring.cloud.bus.refresh.enabled=true
 # spring.cloud.bus.env.enabled=true
@@ -97,35 +98,35 @@ security.basic.authorize-mode=role
 security.basic.enabled=false
 security.basic.path=/cas/status/**
 
-##
-# CAS Web Application Session Configuration
-#
+# ======================================================
+# ==     CAS Web Application Session Configuration    ==
+# ======================================================
 server.session.timeout=300
 server.session.cookie.http-only=true
 server.session.tracking-modes=COOKIE
 
-##
-# CAS Thymeleaf View Configuration
-#
+# ======================================================
+# ==         CAS Thymeleaf View Configuration         ==
+# ======================================================
 spring.thymeleaf.encoding=UTF-8
 spring.thymeleaf.cache=true
 spring.thymeleaf.mode=HTML
 
-##
-# CAS Log4j Configuration
-#
+# ======================================================
+# ==               CAS Log4j Configuration            ==
+# ======================================================
 # logging.config=file:/etc/cas/log4j2.xml
 server.context-parameters.isLog4jAutoInitializationDisabled=true
 
-##
-# CAS AspectJ Configuration
-#
+# ======================================================
+# ==            CAS AspectJ Configuration             ==
+# ======================================================
 spring.aop.auto=true
 spring.aop.proxy-target-class=true
 
-##
-# CAS Authentication Credentials
-#
+# ======================================================
+# ==           CAS Authentication Credentials         ==
+# ======================================================
 #当启用该配置时，为默认静态认证，登陆名为ideal密码为ideal
 #cas.authn.accept.users=ideal::ideal
 
@@ -187,10 +188,10 @@ cas.authn.attributeRepository.jdbc[0].batchSize=1
 cas.authn.attributeRepository.jdbc[0].healthQuery=SELECT 1
 cas.authn.attributeRepository.jdbc[0].failFast=true
 
-##
-# Database Audits
-# 保存登录日志，需要建表（MYSQL）
-#
+# ======================================================
+# ==                 Database Audits                  ==
+# ==             保存登录日志，需要建表（MYSQL）        ==
+# ======================================================
 # CREATE TABLE `com_audit_trail` (
 #  `id` bigint(20) NOT NULL AUTO_INCREMENT,
 #  `AUD_USER` varchar(100) DEFAULT NULL,
@@ -227,9 +228,9 @@ cas.authn.attributeRepository.jdbc[0].failFast=true
  cas.audit.jdbc.pool.maxSize=18
  cas.audit.jdbc.pool.maxWait=2000
 
-## 
-# log
-#
+# ====================================================== 
+# ==                      log                         ==
+# ======================================================
 logging.level.org.apereo=DEBUG
 
 ```
