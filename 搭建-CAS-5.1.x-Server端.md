@@ -125,6 +125,15 @@ spring.aop.auto=true
 spring.aop.proxy-target-class=true
 
 # ======================================================
+# ==           CAS 登出后，跳转至指定页面               ==
+# ======================================================
+cas.logout.followServiceRedirects=true
+# 重定向url参数
+cas.logout.redirectParameter=service
+# 登出是否需要确认
+cas.logout.confirmLogout=true
+
+# ======================================================
 # ==           CAS Authentication Credentials         ==
 # ======================================================
 #当启用该配置时，为默认静态认证，登陆名为ideal密码为ideal
