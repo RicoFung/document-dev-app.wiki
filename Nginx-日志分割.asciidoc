@@ -30,6 +30,7 @@ if [ "`date +%a`" = "Sun" ]; then
   done
 fi
 ```
+
 ## 2.添加crontab定时任务, 执行命令: crontab -e 在打开的文件中输入
 ```
 0 0 * * * bash /dev/server/nginx/nginx_log.sh
