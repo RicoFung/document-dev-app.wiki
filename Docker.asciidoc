@@ -8,8 +8,7 @@ docker run -d -p 主机PORT:容器PORT 镜像NAME:镜像TAG
 docker run -d -p 主机PORT:容器PORT -v /主机目录:/容器目录 镜像NAME:镜像TAG
 docker run -d -p 主机PORT:容器PORT -v /主机目录:/容器目录 -v /主机目录1:/容器目录1 镜像NAME:镜像TAG
 ```
-
-## 命令行执行docker启动tomcat
+## 举例：docker启动tomcat
 ```
 # $ docker run -d -p 28080:28080 -v 宿主机目录/logs:/usr/local/tomcat/logs 镜像NAME:镜像TAG
 # 参数：-d 后台运行
