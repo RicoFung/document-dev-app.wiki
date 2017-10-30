@@ -1,3 +1,19 @@
+## 目录结构
+```
+dockerfiles/
+|-apps
+   |-应用1
+     |-conf/
+     |-logs/
+     |-webapps/
+     |-Dockerfile
+   |-应用2
+     |-conf/
+     |-logs/
+     |-webapps/
+     |-Dockerfile
+```
+
 ## 新建Dockerfile, 复制并编辑以下内容
 ```
 FROM tomcat:8.5-jre8
