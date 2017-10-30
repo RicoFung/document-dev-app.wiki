@@ -1,3 +1,6 @@
+## 构建镜像
+`docker build -t 镜像NAME:镜像TAG .`
+
 ## 查询容器IP
 `docker inspect --format='{{.NetworkSettings.IPAddress}}' 容器ID`
 
