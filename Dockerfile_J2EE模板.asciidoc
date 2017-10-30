@@ -1,0 +1,24 @@
+## J2EE Dockerfile 模板
+```
+FROM tomcat:8.5-jre8
+MAINTAINER "Rico Fung <ricofunghk@gmail.com>"
+
+#安装相关工具
+#RUN apt-get update && apt-get install net-tools
+RUN apt-get update && apt-get install vim -y
+
+# 部署war
+COPY webapps/ /usr/local/tomcat/webapps/
+
+# 覆盖tomcat默认配置
+#COPY conf/context.xml /usr/local/tomcat/conf/
+#COPY conf/server.xml /usr/local/tomcat/conf/
+#COPY conf/tomcat-users.xml /usr/local/tomcat/conf/
+#COPY conf/web.xml /usr/local/tomcat/conf/
+
+# 启动tomcat
+CMD ["catalina.sh", "run"]
+
+# 开放容器port（在运行”docker run“时，加上“-p 宿主机port:容器port”映射宿主机端口）
+EXPOSE 28080 8080 22
+```
