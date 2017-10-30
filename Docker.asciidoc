@@ -1,5 +1,3 @@
-### docker 笔记 ###
-
 ## 查询容器IP
 `docker inspect --format='{{.NetworkSettings.IPAddress}}' 容器ID`
 
