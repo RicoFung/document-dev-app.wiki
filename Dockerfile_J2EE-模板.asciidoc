@@ -1,4 +1,4 @@
-## Dockerfile TOMCAT部署J2EE模板
+## 新建Dockerfile, 复制并编辑以下内容
 ```
 FROM tomcat:8.5-jre8
 MAINTAINER "Rico Fung <ricofunghk@gmail.com>"
