@@ -1,18 +1,6 @@
 ## 构建镜像
 `docker build -t 镜像NAME:镜像TAG .`
 
-## 查询容器IP
-`docker inspect --format='{{.NetworkSettings.IPAddress}}' 容器ID`
-
-## 查看当前运行容器
-`docker ps`
-
-## 查看当前未/正运行容器
-`docker ps -a`
-
-## 查看容器TCP端口
-`docker port 容器NAME 22`
-
 ## 运行容器
 ```
 docker run -d -P --name 容器NAME 镜像NAME:镜像TAG
@@ -28,6 +16,18 @@ docker run -d -p 主机PORT:容器PORT -v /主机目录:/容器目录 -v /主机
 # 参数：-p 宿主机port:容器port
 # 参数：-v 宿主机与容器的目录映射
 ```
+
+## 查询容器IP
+`docker inspect --format='{{.NetworkSettings.IPAddress}}' 容器ID`
+
+## 查看当前运行容器
+`docker ps`
+
+## 查看当前未/正运行容器
+`docker ps -a`
+
+## 查看容器TCP端口
+`docker port 容器NAME 22`
 
 ## 查看日志
 `docker logs 容器ID`
