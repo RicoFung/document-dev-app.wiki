@@ -4,9 +4,9 @@
 ## 运行容器
 ```
 docker run -d -P --name 容器NAME 镜像NAME:镜像TAG
-docker run -d -p 主机PORT:容器PORT 镜像NAME:镜像TAG
-docker run -d -p 主机PORT:容器PORT -v /主机目录:/容器目录 镜像NAME:镜像TAG
-docker run -d -p 主机PORT:容器PORT -v /主机目录:/容器目录 -v /主机目录1:/容器目录1 镜像NAME:镜像TAG
+docker run -d -p 主机PORT:容器PORT(即TOMCAT PORT) 镜像NAME:镜像TAG
+docker run -d -p 主机PORT:容器PORT(即TOMCAT PORT) -v /主机目录:/容器目录 镜像NAME:镜像TAG
+docker run -d -p 主机PORT:容器PORT(即TOMCAT PORT) -v /主机目录:/容器目录 -v /主机目录1:/容器目录1 镜像NAME:镜像TAG
 ```
 举例：docker启动tomcat
 ```
