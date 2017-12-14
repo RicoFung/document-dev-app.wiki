@@ -17,9 +17,13 @@ docker run -d -p 主机PORT:容器PORT(即TOMCAT PORT) -v /主机目录(全路�
 ```
 
 ## 查询容器IP
-`docker inspect --format='{{.NetworkSettings.IPAddress}}' 容器ID`
+```
+docker inspect --format='{{.NetworkSettings.IPAddress}}' 容器ID
+```
 或
-`dockeinspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' 容器NAME`
+```
+dockeinspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' 容器NAME
+```
 
 ## 查看当前运行容器
 `docker ps`
