@@ -7,7 +7,9 @@ app1
 --------/server.xml
 --------/tomcat-users.xml
 --------/web.xml
-----logs/
+----logs_8080/
+----logs_8081/
+----logs_8082/
 ----webapps/
 -----------/app1.war
 ```
@@ -21,7 +23,9 @@ app2
 --------/server.xml
 --------/tomcat-users.xml
 --------/web.xml
-----logs/
+----logs_8080/
+----logs_8081/
+----logs_8082/
 ----webapps/
 -----------/app2.war
 ```
