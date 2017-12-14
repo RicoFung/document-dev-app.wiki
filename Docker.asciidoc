@@ -39,3 +39,18 @@ docker run -d -p 主机PORT:容器PORT(即TOMCAT PORT) -v /主机目录(全路�
 
 ## 运行MYSQL容器，映射宿主机3307端口（宿主机MYSQL管理工具可配置localhost:3307访问docker中的mysql）
 `docker run --name dev-mysql -p 3307:3306 -e MYSQL_ROOT_PASSWORD=888888 -d mysql`
+
+## 自定义网络
+### 1. 查看docker网络列表
+`docker network ls`
+
+### 2. 自定义网桥
+`docker network create --subnet=10.0.200.0/24 --gateway=10.0.200.1  my_bridge1`
+
+### 3. 检查网桥
+`docker network inspect my_bridge1`
+
+### 4. 添加容器至自定义网络
+```
+docker run -d --network=my_bridge1 --ip 10.0.200.10 -p 18080:8080 -v /Users/mac373/dev/docker/dockerfiles/test/app1/logs:/usr/local/tomcat/logs -v /Users/mac373/dev/docker/dockerfiles/test/app1/webapps:/usr/local/tomcat/webapps app1:1.0
+```
