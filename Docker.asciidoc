@@ -22,7 +22,7 @@ docker inspect --format='{{.NetworkSettings.IPAddress}}' 容器ID
 ```
 或
 ```
-dockeinspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' 容器NAME
+docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' 容器NAME
 ```
 
 ## 查看当前运行容器
