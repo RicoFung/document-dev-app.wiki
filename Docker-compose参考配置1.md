@@ -1,0 +1,52 @@
+# 1. docker-compose.yml
+```
+version: "3.3"
+
+services:
+
+  datasynclog8031:
+    image: datasynclog:1.0
+    container_name: datasynclog8031
+    ports:
+      - "8031:8080"
+    volumes:
+      - /Users/mac373/dev/docker/dockerfiles/test/datasynclog/logs_8031:/usr/local/tomcat/logs 
+      - /Users/mac373/dev/docker/dockerfiles/test/datasynclog/webapps:/usr/local/tomcat/webapps
+    #network_mode: "my_bridge1"
+    networks:
+      dev_net:
+        ipv4_address: 10.0.201.2
+
+  datasynclog8032:
+    image: datasynclog:1.0
+    container_name: datasynclog8032
+    ports:
+      - "8032:8080"
+    volumes:
+      - /Users/mac373/dev/docker/dockerfiles/test/datasynclog/logs_8032:/usr/local/tomcat/logs 
+      - /Users/mac373/dev/docker/dockerfiles/test/datasynclog/webapps:/usr/local/tomcat/webapps
+    #network_mode: "my_bridge1"
+    networks:
+      dev_net:
+        ipv4_address: 10.0.201.3
+
+networks:
+  dev_net:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 10.0.201.0/24
+```
+# 2. 自定义shell脚本 start.sh
+```
+docker-compose stop
+
+docker-compose rm
+
+docker rmi datasynclog:1.0
+
+docker build -t datasynclog:1.0 .
+
+docker-compose up -d
+```
