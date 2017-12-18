@@ -60,3 +60,14 @@ docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}
 ```
 docker run -d --network=my_bridge1 --ip 10.0.200.10 -p 18080:8080 -v /Users/mac373/dev/docker/dockerfiles/test/app1/logs:/usr/local/tomcat/logs -v /Users/mac373/dev/docker/dockerfiles/test/app1/webapps:/usr/local/tomcat/webapps app1:1.0
 ```
+### 5. 其他命令说明
+```
+命令名称	说明
+docker network connect	将容器连接到网络
+docker network create	创建一个网络
+docker network disconnect	断开容器的网络
+docker network inspect	显示一个或多个网络的详细信息
+docker network ls	列出网络
+docker network prune	删除所有未使用的网络
+docker network rm	删除一个或多个网络
+```
