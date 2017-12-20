@@ -33,7 +33,7 @@ services:
       - "80:80"
       - "81:81"
     volumes:
-      - /Users/mac373/dev/docker/dockerfiles/test/nginx/logs:/var/log/nginx
+      - ./nginx/logs:/var/log/nginx
     # command: ["nginx"]
     networks:
       dev-net:
@@ -46,8 +46,8 @@ services:
     ports:
       - "8031:8080"
     volumes:
-      - /Users/mac373/dev/docker/dockerfiles/test/datasynclog/logs_8031:/usr/local/tomcat/logs 
-      - /Users/mac373/dev/docker/dockerfiles/test/datasynclog/webapps:/usr/local/tomcat/webapps
+      - ./datasynclog/logs_8031:/usr/local/tomcat/logs 
+      - ./datasynclog/webapps:/usr/local/tomcat/webapps
     command: ["catalina.sh", "run"]
     #network_mode: "my_bridge1"
     networks:
@@ -62,8 +62,8 @@ services:
     ports:
       - "8032:8080"
     volumes:
-      - /Users/mac373/dev/docker/dockerfiles/test/datasynclog/logs_8032:/usr/local/tomcat/logs 
-      - /Users/mac373/dev/docker/dockerfiles/test/datasynclog/webapps:/usr/local/tomcat/webapps
+      - ./datasynclog/logs_8032:/usr/local/tomcat/logs 
+      - ./datasynclog/webapps:/usr/local/tomcat/webapps
     command: ["catalina.sh", "run"]
     #network_mode: "my_bridge1"
     networks:
