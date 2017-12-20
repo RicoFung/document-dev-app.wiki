@@ -1,3 +1,18 @@
+# 目录结构
+```
+|---- deploy/
+     |---- docker-compose.yml
+     |---- nginx/
+          |---- Dockerfile
+          |---- nginx.conf
+          |---- logs/
+     |---- datasynclog/
+          |---- Dockerfile
+          |---- conf/
+          |---- lib/
+          |---- logs_[port]/
+          |---- webapps/
+```
 # 1. docker-compose.yml [version:2]
 ```
 version: "2"
