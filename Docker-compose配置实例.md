@@ -10,7 +10,9 @@
           |---- Dockerfile
           |---- conf/
           |---- lib/
-          |---- logs_[port]/
+          |---- logs_[port1]/
+          |---- logs_[port2]/
+          |---- logs_[...]/
           |---- webapps/
 ```
 # 1. docker-compose.yml [version:2]
