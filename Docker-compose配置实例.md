@@ -34,8 +34,8 @@ services:
     expose:
       - "22"
     volumes:
-      - ./nginx/log:/var/log/nginx
-      - ./nginx/app.conf:/etc/nginx/conf.d/app.conf
+      - ./nginx/logs:/var/log/nginx
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/nginx.conf
     command: ["nginx", "-g", "daemon off;"]
     networks:
       dev-net:
