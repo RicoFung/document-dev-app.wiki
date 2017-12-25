@@ -45,6 +45,8 @@ docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}
 
 ## 运行MYSQL容器，映射宿主机3307端口（宿主机MYSQL管理工具可配置localhost:3307访问docker中的mysql）
 `docker run --name dev-mysql -p 3307:3306 -e MYSQL_ROOT_PASSWORD=888888 -d mysql`
+或
+`docker run --name dev-mysql -p 3307:3306 -e MYSQL_ROOT_PASSWORD=888888 --network=test_dev-net --ip 192.168.0.3 -v /Users/mac373/dev/docker/dockerfiles/test/mysql:/var/lib/mysql -d mysql`
 
 ## 自定义网络
 ### 1. 查看docker网络列表
