@@ -1,8 +1,9 @@
 # 备份软件源
+## 1. copy备份
 ```
 cp /etc/apt/sources.list /etc/apt/sources.list.bak
 ```
-## 1. 将 /etc/apt/sources.list 里的文本替换为下面的文本
+## 2. 将 /etc/apt/sources.list 里的文本替换为下面的文本
 ```
 deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ trusty main multiverse restricted universe
 deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ trusty-backports main multiverse restricted universe
@@ -15,11 +16,11 @@ deb-src http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ trusty-proposed main multive
 deb-src http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ trusty-security main multiverse restricted universe
 deb-src http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ trusty-updates main multiverse restricted universe
 ```
-## 2. 更新一遍系统软件包
+## 3. 更新一遍系统软件包
 ```
 apt-get update && apt-get dist-upgrade
 ```
-## 3. 必须重启
+## 4. 必须重启
 ```
 reboot
 ```
