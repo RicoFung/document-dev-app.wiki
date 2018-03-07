@@ -1,4 +1,7 @@
-## nginx.config
+## 1. aliyun 上有免费ca证书
+[https://common-buy.aliyun.com/?spm=5176.7968328.911106.btn1.64e54ebfP584Mb&commodityCode=cas#/buy](https://common-buy.aliyun.com/?spm=5176.7968328.911106.btn1.64e54ebfP584Mb&commodityCode=cas#/buy)
+
+## 2. nginx.config
 ```
 #user  nobody;
 worker_processes  1;
@@ -64,7 +67,7 @@ http {
 }
 ```
 
-## tomcat server.xml
+## 3. tomcat server.xml
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
