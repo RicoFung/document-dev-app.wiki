@@ -30,3 +30,32 @@ PATH=%KAFKA_HOME%\bin\windows
 ```
 log.dirs=D:\\dev\\servers\\kafka_2.12-1.1.0\\log
 ```
+3.启动
+```
+在%KAFKA_HOME%目录下执行命令：
+kafka-server-start.bat .\config\server.properties 
+或者在%KAFKA_HOME%\bin\windows目录下执行命令:
+kafka-server-start.bat ..\..\config\server.properties 
+```
+4.运行
+```
+-- 创建一个主体  
+  
+kafka-topics.bat --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic kafka-test-topic  
+  
+-- 查看创建的主题列表  
+kafka-topics.bat --list --zookeeper localhost:2181  
+  
+-- 启动生产者：  
+  
+kafka-console-producer.bat --broker-list localhost:9092 --topic kafka-test-topic  
+  
+此时可以从控制台输入信息，待消费者启动后可接收到生产者发布的消息。   
+  
+-- 启动消费者：  
+  
+kafka-console-consumer.bat --zookeeper localhost:2181 --topic kafka-test-topic --from-beginning  
+  
+此时便能看到发布出去的消息了   
+
+```
