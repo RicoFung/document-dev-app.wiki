@@ -59,3 +59,15 @@ kafka-console-consumer.bat --zookeeper localhost:2181 --topic kafka-test-topic -
 此时便能看到发布出去的消息了   
 
 ```
+# Linux
+```
+$KAFKA_HOME/bin/kafka-topics.sh --create --topic test --zookeeper mq_zookeeper_1:2181 --replication-factor 1 --partitions 1
+
+$KAFKA_HOME/bin/kafka-topics.sh --zookeeper mq_zookeeper_1:2181 --describe --topic test
+
+$KAFKA_HOME/bin/kafka-console-producer.sh --topic=test --broker-list mq_kafka_1:9092
+
+$KAFKA_HOME/bin/kafka-console-consumer.sh --bootstrap-server mq_kafka_1:9092 --from-beginning --topic test
+
+$KAFKA_HOME/bin/kafka-topics.sh -delete -zookeeper mq_zookeeper_1:2181 -topic test
+```
