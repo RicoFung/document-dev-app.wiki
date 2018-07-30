@@ -78,3 +78,10 @@ docker network ls	列出网络
 docker network prune	删除所有未使用的网络
 docker network rm	删除一个或多个网络
 ```
+
+## 容器时区不一致
+docker-compose.yml 加入以下配置：
+```
+environment:
+  - TZ=Asia/Shanghai
+```
