@@ -14,6 +14,7 @@ services:
       KAFKA_ADVERTISED_HOST_NAME: "10.11.3.81"
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
     volumes:
+      - /etc/localtime:/etc/localtime ## 挂载位置（kafka镜像和宿主机器之间时间保持一直）
       - /var/run/docker.sock:/var/run/docker.sock
 ```
 
