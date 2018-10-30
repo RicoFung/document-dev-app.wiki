@@ -1,3 +1,9 @@
+## 启动
+`systemctl start docker`
+
+## 开机自启动
+`systemctl enable docker`
+
 ## 构建镜像
 `docker build -t 镜像NAME:镜像TAG .`
 
