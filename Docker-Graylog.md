@@ -44,8 +44,6 @@ services:
       - GRAYLOG_WEB_ENDPOINT_URI=http://127.0.0.1:9000/api
       #更改admin 的timezone：
       - GRAYLOG_ROOT_TIMEZONE=Asia/Shanghai
-      #更改graylog server的timezone：
-      - GRAYLOG_SERVER_JAVA_OPTS=-XX:+UnlockExperimentalVMOptions -XX:+UseCGroupMemoryLimitForHeap -XX:NewRatio=1 -XX:MaxMetaspaceSize=256m -server -XX:+ResizeTLAB -XX:+UseConcMarkSweepGC -XX:+CMSConcurrentMTEnabled -XX:+CMSClassUnloadingEnabled -XX:+UseParNewGC -XX:-OmitStackTraceInFastThrow -Duser.timezone=GMT+8
     links:
       - mongodb:mongo
       - elasticsearch
