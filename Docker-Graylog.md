@@ -6,12 +6,7 @@ services:
     image: mongo:3
     container_name: mongodb_dev
     volumes:
-      # window下挂载目录，用/data/db会导致启动失败
       - ./mongo_data:/data
-      # linux下挂载目录
-      #- ./mongo_data:/data/db
-    environment:
-      - TZ=Asia/Shanghai
   # Elasticsearch: https://www.elastic.co/guide/en/elasticsearch/reference/5.6/docker.html
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:5.6.12
@@ -19,7 +14,6 @@ services:
     volumes:
       - ./es_data:/usr/share/elasticsearch/data
     environment:
-      - TZ=Asia/Shanghai
       - http.host=0.0.0.0
       - transport.host=localhost
       - network.host=0.0.0.0
@@ -43,12 +37,15 @@ services:
     volumes:
       - ./graylog_journal:/usr/share/graylog/data/journal
     environment:
-      - TZ=Asia/Shanghai
       # CHANGE ME!
       - GRAYLOG_PASSWORD_SECRET=somepasswordpepper
       # Password: admin
       - GRAYLOG_ROOT_PASSWORD_SHA2=8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918
       - GRAYLOG_WEB_ENDPOINT_URI=http://127.0.0.1:9000/api
+      #更改admin 的timezone：
+      - GRAYLOG_ROOT_TIMEZONE=Asia/Shanghai
+      #更改graylog server的timezone：
+      - GRAYLOG_SERVER_JAVA_OPTS=-XX:+UnlockExperimentalVMOptions -XX:+UseCGroupMemoryLimitForHeap -XX:NewRatio=1 -XX:MaxMetaspaceSize=256m -server -XX:+ResizeTLAB -XX:+UseConcMarkSweepGC -XX:+CMSConcurrentMTEnabled -XX:+CMSClassUnloadingEnabled -XX:+UseParNewGC -XX:-OmitStackTraceInFastThrow -Duser.timezone=GMT+8
     links:
       - mongodb:mongo
       - elasticsearch
