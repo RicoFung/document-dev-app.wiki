@@ -144,3 +144,9 @@ volumes:
   graylog_journal:
     driver: local
 ```
+# linux 下需要开通以下目录权限
+```
+chmod 777 es_data
+chmod 777 mongo_data
+chmod 777 graylog_journal
+```
