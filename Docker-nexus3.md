@@ -24,7 +24,7 @@ services:
       <password>dev123</password>
     </server>
 ```
-# 批量上传jar到nexus
+# 批处理upload_jar.bat，批量上传jar到nexus
 ```
 @echo off  
 :: init params  
