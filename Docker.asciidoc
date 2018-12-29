@@ -93,3 +93,18 @@ docker-compose.yml 加入以下配置：
 environment:
   - TZ=Asia/Shanghai
 ```
+
+## 配置容器日志大小
+docker-compose.yml 每个容器加入以下配置：
+```
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10k"
+        max-file: "10"
+```
+
+## 删除容器日志
+```
+cat /dev/null > /var/lib/docker/containers/[容器id]/*-json.log
+```
