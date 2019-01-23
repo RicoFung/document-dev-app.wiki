@@ -7,3 +7,8 @@
 ```
  git clone https://username:password@github.com/UserName/Demo.git
 ```
+
+### 切换远程分支至本地
+```
+git checkout -b ztf_dev_business_monitoring origin/ztf_dev_business_monitoring
+```
