@@ -9,6 +9,11 @@
 ```
 
 ### 切换远程分支至本地
+格式：
+```
+ git checkout -b 本地分支名 origin/远程分支名
+```
+列子：
 ```
 git checkout -b ztf_dev_business_monitoring origin/ztf_dev_business_monitoring
 ```
