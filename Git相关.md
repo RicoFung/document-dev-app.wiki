@@ -8,7 +8,7 @@
  git clone https://username:password@github.com/UserName/Demo.git
 ```
 
-### 切换远程分支至本地
+### 拉取远程分支并创建本地分支
 格式：
 ```
  git checkout -b 本地分支名 origin/远程分支名
