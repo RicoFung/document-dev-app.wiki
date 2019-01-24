@@ -1,3 +1,8 @@
+### 查看本地已有分支情况
+```
+git branch -a
+```
+
 ### 一步输入账号密码clone项目
 格式：
 ```
@@ -6,10 +11,6 @@ git clone https://账号:密码@地址
 列子：
 ```
 git clone https://username:password@github.com/UserName/Demo.git
-```
-### 查看本地已有分支情况
-```
-git branch -a
 ```
 
 ### 拉取远程分支并创建本地分支
