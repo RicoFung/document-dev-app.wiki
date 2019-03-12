@@ -1,7 +1,12 @@
 ### yum 方式
+###### 安装
 ```
 yum list java-1.8*
 yum install java-1.8.0-openjdk.x86_64 -y
+```
+###### 卸载
+```
+yum -y remove java java-1.4.2-gcj-compat-1.4.2.0-40jpp.115
 ```
 
 ### tar 方式
