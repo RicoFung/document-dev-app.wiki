@@ -44,6 +44,10 @@ git branch -a
 ```
 git remote update origin --prune
 ```
+或
+```
+git fetch
+```
 
 ### 远程仓库相关命令
 ```
