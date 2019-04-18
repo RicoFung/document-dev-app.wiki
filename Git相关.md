@@ -125,3 +125,17 @@ git remote add origin https://账号:密码@地址
 ##################################################
 git push -u origin master
 ```
+## 分支合并
+```
+git checkout branch_a
+
+git pull origin branch_a
+
+git checkout branch_b
+
+git pull origin branch_b
+
+# b 2 a
+git checkout branch_a
+git merge branch_b
+```
