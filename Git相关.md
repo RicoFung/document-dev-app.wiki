@@ -140,7 +140,7 @@ git checkout branch_a
 git merge branch_b
 ```
 
-## 强制分支覆盖
+## 强制分支覆盖(不解决冲突)
 ```
 # 切换至master分支
 git checkout master
