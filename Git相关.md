@@ -144,8 +144,10 @@ git merge branch_b
 ```
 # 切换至master分支
 git checkout master
+
 # 强制将远程develop分支覆盖到本地master分支
 git reset --hard origin/develop
+
 # 强制推送至远程分支master
 git push -f
 ```
