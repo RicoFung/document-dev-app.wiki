@@ -157,3 +157,15 @@ git reset --hard origin/develop
 # 强制推送至远程分支master
 git push -f
 ```
+
+## 本地创建远程分支
+```
+# 根据本地master分支创建新本地分支release
+git checkout -b release origin/master
+
+# 推送并创建远程分支release
+git push origin release
+
+# 关联分支
+git branch --set-upstream-to=origin/release
+```
