@@ -87,6 +87,11 @@ docker run --rm -it --net host inem0o/redis-trib create --replicas 1 120.79.57.1
 docker exec -it redis-6380 redis-cli -h 127.0.0.1 -c -p 6380
 ```
 
+### 用check检查集群运行状态
+```
+docker run --rm -it --net host inem0o/redis-trib check 120.79.57.16:6380
+```
+
 ### 异常
 ```
 Waiting for the cluster to join...
