@@ -77,7 +77,7 @@ services:
     - '16385:16385'
 ```
 
-### 使用redis-trib.rb创建集群
+### 使用redis-trib.rb创建集群（必须公网ip）
 ```
 docker run --rm -it --net host inem0o/redis-trib create --replicas 1 120.79.57.16:6380 120.79.57.16:6381 120.79.57.16:6382 120.79.57.16:6383 120.79.57.16:6384 120.79.57.16:6385
 ```
