@@ -82,14 +82,14 @@ services:
 docker run --rm -it --net host inem0o/redis-trib create --replicas 1 120.79.57.16:6380 120.79.57.16:6381 120.79.57.16:6382 120.79.57.16:6383 120.79.57.16:6384 120.79.57.16:6385
 ```
 
-### 集群方式访问
-```
-docker exec -it redis-6380 redis-cli -h 127.0.0.1 -c -p 6380
-```
-
 ### 用check检查集群运行状态
 ```
 docker run --rm -it --net host inem0o/redis-trib check 120.79.57.16:6380
+```
+
+### 集群方式访问
+```
+docker exec -it redis-6380 redis-cli -h 127.0.0.1 -c -p 6380
 ```
 
 ### 异常
