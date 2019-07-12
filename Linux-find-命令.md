@@ -13,4 +13,10 @@ find /home/data/www/midtest/logs/api_resp/ -mtime +10 -type d | sort -r
 
 # 按find条件筛选并删除
 find /home/data/www/midtest/logs/api_resp/ -mtime +166 -type d | sort -r | xargs rm -rf
+
+# 按find条件统计大小
+find /data/www/default/midtest/logs/api_resp/ -mtime +100 -type d | sort -r | xargs du -hcs | grep total
+
+# 按find条件压缩文件
+find /data/www/default/midtest/logs/api_resp/ -mtime +100 -type d | xargs tar -zcvf api_resp_100.tar.xz ;
 ```
