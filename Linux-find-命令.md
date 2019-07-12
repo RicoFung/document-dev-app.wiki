@@ -18,5 +18,11 @@ find /home/data/www/midtest/logs/api_resp/ -mtime +166 -type d | sort -r | xargs
 find /data/www/default/midtest/logs/api_resp/ -mtime +100 -type d | sort -r | xargs du -hcs | grep total
 
 # 按find条件压缩文件
-find /data/www/default/midtest/logs/api_resp/ -mtime +100 -type d | xargs tar -zcvf api_resp_100.tar.xz ;
+find /data/www/default/midtest/logs/api_resp/* -mtime +100 -type d | xargs tar -zcvf api_resp_100.tar.xz ;
+```
+
+```
+cd /home/data/backup/api_resp_logs/
+find /home/data/www/mid/logs/api_resp/* -mtime +1 -type d | xargs tar -zcvf api_resp_`date -d '1 days ago' +%Y%m%d`.tar ;
+find /home/data/www/mid/logs/api_resp/* -mtime +1 -type d | xargs rm -rf
 ```
