@@ -26,3 +26,9 @@ zip -d myfile.zip smart.txt
 zip -m myfile.zip ./rpm_info.txt
 ```
 向压缩文件中myfile.zip中添加rpm_info.txt文件
+
+### tar
+#### 解压
+```
+ tar -xzvf api_resp_20190719.tar
+```
