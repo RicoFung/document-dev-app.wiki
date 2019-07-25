@@ -19,3 +19,9 @@ output {
 }
 
 ```
+
+### 更换Gemfile镜像源
+```
+vi /home/logstash/logstash-7.2.0/Gemfile
+```
+将 source "https://rubygems.org" 改为：source "https://gems.ruby-china.com"
