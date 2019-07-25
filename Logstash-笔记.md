@@ -9,15 +9,24 @@ input {
 }
 
 output {
-#  elasticsearch {
-#    hosts => ["10.12.203.103:5044"]
+    gelf {
+        host => "10.12.203.103"
+        port => 12201
+        protocol => "UDP"
+        custom_fields => {
+            "application" => "IPOS-PLUS"
+            "environment" => "DEV"
+        }
+        level => ["INFO"]
+    }
+  #elasticsearch {
+    #hosts => ["10.12.203.103:12201"]
     #index => "%{[@metadata][beat]}-%{[@metadata][version]}-%{+YYYY.MM.dd}"
     #user => "elastic"
     #password => "changeme"
-#  }
-  stdout { codec => rubydebug }
+  #}
+  #stdout { codec => rubydebug}
 }
-
 ```
 
 ### 插件-更换Gemfile镜像源
