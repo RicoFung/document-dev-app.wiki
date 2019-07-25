@@ -1,10 +1,16 @@
-### bin/logstash-test.conf
+### 配置文件（/安装路径/bin/logstash-*.conf）
+
+[Guide说明文档](https://www.elastic.co/guide/en/logstash/current/index.html)
 ```
 input {
     file {
         path => ["/home/test.log"]
         start_position => "beginning"
         sincedb_path => "/dev/null"
+        #设置多长时间扫描目录，发现新文件
+        discover_interval => 5
+        #设置多长时间检测文件是否修改
+        stat_interval => "1 s"
     }
 }
 
@@ -27,6 +33,11 @@ output {
   #}
   #stdout { codec => rubydebug}
 }
+```
+
+### 执行
+```
+/home/logstash/logstash-7.2.0/bin/logstash -f /home/logstash/logstash-7.2.0/config/logstash-*.conf
 ```
 
 ### 插件-更换Gemfile镜像源
