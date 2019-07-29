@@ -17,6 +17,9 @@ find /home/data/www/midtest/logs/api_resp/ -mtime +166 -type d | sort -r | xargs
 # 按find条件统计大小
 find /data/www/default/midtest/logs/api_resp/ -mtime +100 -type d | sort -r | xargs du -hcs | grep total
 
+# 按时间统计大小
+find /home/data/www/mid/logs/api_resp/ -type d \( -newermt '2019-07-28 00:00' -a -not -newermt '2019-07-28 23:59' \) | xargs du -hcs | grep total
+
 # 按find条件压缩文件
 find /data/www/default/midtest/logs/api_resp/* -mtime +100 -type d | xargs tar -zcvPf api_resp_100.tar.xz ;
 ```
