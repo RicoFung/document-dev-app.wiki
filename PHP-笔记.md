@@ -3,12 +3,13 @@
 
 # 二. 集成gelf-php插件
 [插件地址](https://github.com/bzikarsky/gelf-php) 
-## 2.1. 安装
+## 2.1. 安装方式
 ### 2.1.1 执行命令安装
 ```
 composer require graylog2/gelf-php
 ```
-### 2.1.2 手动配置composer.json，然后通过命令`php composer.phar install`或`composer install`安装
+### 2.1.2 配置composer.json安装
+#### 2.1.2.1 然后通过命令`php composer.phar install`或`composer install`安装
 ```
 {
     "require": {
@@ -16,7 +17,7 @@ composer require graylog2/gelf-php
     }
 }
 ```
-### 2.1.3 install后，当前目录会生成名为vendor的文件夹，结构如下：
+#### 2.1.2.2 install后，当前目录会生成名为vendor的文件夹，结构如下：
 ```
 |--vendor/
    |--composer/
