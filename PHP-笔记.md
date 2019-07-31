@@ -1,9 +1,9 @@
-# 安装Composer（Windows）
+# 一. 安装Composer（Windows）
 [网上参考](https://www.jianshu.com/p/5b697ccf80fc)
 
-# 集成gelf-php插件
+# 二. 集成gelf-php插件
 [插件地址](https://github.com/bzikarsky/gelf-php) 
-## 安装方法
+## a) 安装
 1. 执行命令安装
 ```
 composer require graylog2/gelf-php
@@ -16,7 +16,7 @@ composer require graylog2/gelf-php
     }
 }
 ```
-3. install后，当前目录会生成vendor文件夹，结构如下：
+3. install后，当前目录会生成名为vendor的文件夹，结构如下：
 ```
 |--vendor/
    |--composer/
@@ -26,10 +26,10 @@ composer require graylog2/gelf-php
    |--psr/
    |--autoload.php
 ```
-vendor可以copy到任意路径下，通过`require`或`require_once`进行引用
+vendor可以直接copy到任意环境（Windows/Linux）路径下，通过`require`或`require_once`进行引用
 
-# 使用gelf-php
-## 1. 新建graylog_config.php，并定义类GraylogConfig
+## b) 使用gelf-php
+### 1. 新建graylog_config.php，并定义类GraylogConfig
 ```
 <?php
 require_once 'vendor/autoload.php';
@@ -90,7 +90,7 @@ class GraylogConfig {
 ?>
 ```
 
-## 2. 新建文件test.php，调用GraylogConfig
+### 2. 新建文件test.php，调用GraylogConfig
 ```
 <?php 
 require_once 'graylog_config.php';
