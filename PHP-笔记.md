@@ -47,7 +47,8 @@ class GraylogConfig {
 
 	// 私有化默认构造函数，保证外界无法直接实例化
 	private function __construct() {
-		$this->graylog_ip = CTX()->graylog_ip;
+                // 以下变量从配置文件中赋值
+		$this->graylog_ip = CTX()->graylog_ip; 
 		$this->graylog_port = CTX()->graylog_port;
 		$this->graylog_facility = CTX()->graylog_facility;
 		$this->graylog_application = CTX()->graylog_application;
@@ -60,26 +61,12 @@ class GraylogConfig {
 	} 
 	
 	// 析构函数
-	function __destruct() {
-    }
+	function __destruct() {}
 
-	public function send_gelf_request_log($data) {
-		$this->message->setShortMessage($data['method']."_request")
+	public function send_test_log($data) {
+		$this->message->setShortMessage($data['short_message'])
 			->setLevel(\Psr\Log\LogLevel::INFO)
-			->setFullMessage($data['req'])
-			->setFacility($this->graylog_facility)
-		    ->setAdditional("application", $this->graylog_application)
-			->setAdditional("environment", $this->graylog_environment)
-		;
-
-		$this->publisher->addTransport($this->transport);
-		$this->publisher->publish($this->message);
-	}
-
-	public function send_gelf_response_log($data) {
-		$this->message->setShortMessage($data['method']."_response")
-			->setLevel(\Psr\Log\LogLevel::INFO)
-			->setFullMessage($data['resp'])
+			->setFullMessage($data['full_message'])
 			->setFacility($this->graylog_facility)
 		    ->setAdditional("application", $this->graylog_application)
 			->setAdditional("environment", $this->graylog_environment)
@@ -90,4 +77,8 @@ class GraylogConfig {
 	}
 }
 ?>
+```
+
+## 2. 调用GraylogConfig
+```
 ```
