@@ -58,12 +58,12 @@ class GraylogConfig {
 
 	// 私有化默认构造函数，保证外界无法直接实例化
 	private function __construct() {
-                // 以下变量从配置文件中赋值
-		$this->graylog_ip = CTX()->graylog_ip; 
-		$this->graylog_port = CTX()->graylog_port;
-		$this->graylog_facility = CTX()->graylog_facility;
-		$this->graylog_application = CTX()->graylog_application;
-		$this->graylog_environment = CTX()->graylog_environment;
+                // 以下变量可从配置文件中读取
+		$this->graylog_ip = ""; 必填，IP地址或域名
+		$this->graylog_port = ""; // 必填，如：12201
+		$this->graylog_facility = ""; // 选填
+		$this->graylog_application = ""; // 必填，应用名/模块名
+		$this->graylog_environment = ""; // 必填，如：DEV/UAT/PRD
 
 		$this->transport = new Gelf\Transport\UdpTransport($this->graylog_ip, $this->graylog_port, Gelf\Transport\UdpTransport::CHUNK_SIZE_LAN);
 		$this->message = new Gelf\Message();
@@ -95,7 +95,7 @@ class GraylogConfig {
 <?php 
 require_once 'graylog_config.php';
 
-$graylogConfig= GraylogConfig::getInstance();
+$graylogConfig = GraylogConfig::getInstance();
 $graylogConfig->send_test_log("日志封装测试！！！日志封装测试！！！日志封装测试！！！！");
 ?> 
 ```
