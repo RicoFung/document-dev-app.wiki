@@ -16,9 +16,20 @@ composer require graylog2/gelf-php
     }
 }
 ```
+3. install后，当前目录会生成vendor文件夹，结构如下：
+```
+|--vendor/
+   |--composer/
+   |--graylog2/
+   |--monolog/
+   |--paragonie/
+   |--psr/
+   |--autoload.php
+```
+vendor可以copy到任意路径下，通过`require`或`require_once`进行引用
 
 # 使用gelf-php
-## 1. 定义graylog_config.php
+## 1. 新建graylog_config.php，并定义类GraylogConfig
 ```
 <?php
 require_once 'vendor/autoload.php';
@@ -64,9 +75,9 @@ class GraylogConfig {
 	function __destruct() {}
 
 	public function send_test_log($data) {
-		$this->message->setShortMessage($data['short_message'])
+		$this->message->setShortMessage($data)
 			->setLevel(\Psr\Log\LogLevel::INFO)
-			->setFullMessage($data['full_message'])
+			->setFullMessage($data)
 			->setFacility($this->graylog_facility)
 		    ->setAdditional("application", $this->graylog_application)
 			->setAdditional("environment", $this->graylog_environment)
@@ -79,6 +90,12 @@ class GraylogConfig {
 ?>
 ```
 
-## 2. 调用GraylogConfig
+## 2. 新建文件test.php，调用GraylogConfig
 ```
+<?php 
+require_once 'graylog_config.php';
+
+$graylogConfig= GraylogConfig::getInstance();
+$graylogConfig->send_test_log("日志封装测试！！！日志封装测试！！！日志封装测试！！！！");
+?> 
 ```
