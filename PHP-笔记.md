@@ -75,6 +75,7 @@ class GraylogConfig {
 	// 析构函数
 	function __destruct() {}
 
+        // 发送测试日志方法，方法可自行扩展
 	public function send_test_log($data) {
 		$this->message->setShortMessage($data)
 			->setLevel(\Psr\Log\LogLevel::INFO)
