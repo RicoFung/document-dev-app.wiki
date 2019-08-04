@@ -3,5 +3,9 @@ printf "%x\n" [tid]
 ```
 
 ```
+jstack [pid] |grep '[16进制tid]' -C5 --color
+```
+
+```
 jmap -dump:live,format=b,file=[filename.hprof] [pid]
 ```
