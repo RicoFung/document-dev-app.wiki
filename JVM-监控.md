@@ -7,6 +7,10 @@ jstack [pid] |grep '[16进制tid]' -C5 --color
 ```
 
 ```
+jmap -histo:live PID > xxx.log
+```
+
+```
 jmap -dump:live,format=b,file=[filename.hprof] [pid]
 ```
 
