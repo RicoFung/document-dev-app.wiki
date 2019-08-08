@@ -17,3 +17,11 @@ jmap -dump:live,format=b,file=[filename.hprof] [pid]
 ```
 jstat -gcutil [pid] 1000 10
 ```
+
+```
+ulimit -a
+```
+
+```
+ulimit -n 65000
+```
