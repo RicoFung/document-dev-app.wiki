@@ -25,3 +25,7 @@ ulimit -a
 ```
 ulimit -n 65000
 ```
+
+```
+-XX:+PrintGC -XX:+PrintGCDetails -Xloggc:../logs/gc.log -XX:+PrintGCTimeStamps 
+```
