@@ -98,7 +98,7 @@ git push [remoteName] [localBranchName]
 ```
 
 # 二. 应用场景
-## 将本地工程push到远程
+## 将本地工程push到远程(Github)
 ```
 ##################################################
 # 创建文件
@@ -131,6 +131,18 @@ git remote add origin https://账号:密码@地址
 ##################################################
 git push -u origin master
 ```
+
+## 将本地工程push到远程(Gitlab)
+```
+cd existing_folder
+git init
+git remote add origin https://gitlab.*.com/*/*.git
+git add .
+git commit -m "Initial commit"
+git push -u origin master
+```
+
+
 ## 分支合并
 ```
 git checkout branch_a
@@ -169,3 +181,4 @@ git push origin release
 # 关联分支
 git branch --set-upstream-to=origin/release
 ```
+
