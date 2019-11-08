@@ -33,3 +33,13 @@ ulimit -n 65000
 ```
 nohup ./trace_thread/useful-scripts-master/show-busy-java-threads 1 -p 72810 -c 5 -a trace_thread/logs/rec_74_stock_72810_19081601.log &
 ```
+
+```
+vi /etc/security/limits.conf
+
+* soft noproc 10000
+* hard noproc 10000
+* soft nofile 65000
+* hard nofile 65000
+
+```
