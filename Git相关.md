@@ -51,7 +51,7 @@ git fetch
 
 ### 刷新本地仓库与远程仓库的保持这些改动的同步
 ```
-git remote prune
+git remote prune origin
 ```
 
 ### 本地分支关联远程分支
