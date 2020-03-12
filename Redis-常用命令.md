@@ -1,24 +1,24 @@
-1、查看redis是否在运行： 
+### 1、查看redis是否在运行： 
 ```
 ps aux | grep redis
 ```
 
-2、启动redis：    
+### 2、启动redis：    
 ```
 redis-server redis-conf
 ```
 
-3、关闭redis：    
+### 3、关闭redis：    
 ```
 redis-cli shutdown
 ```
 
-4. 安装redis-dump
+### 4. 安装redis-dump
 ```
 gem install redis-dump -V
 ```
 
-5. redis-dump导出
+### 5. redis-dump导出
 ```
 redis-dump -u :password@172.20.0.1:6379 > 172.20.0.1.json 
 ```
@@ -27,27 +27,27 @@ redis-dump -u :password@172.20.0.1:6379 > 172.20.0.1.json
 redis-dump -u 10.12.204.42:7003 > 10.12.204.42-7003.json
 ```
 
-6. redis-load导入
+### 6. redis-load导入
 ```
 cat 172.20.0.1.json | redis-load -u :password@172.20.0.2:6379 
 ```
 
-7. 访问某节点redis
+### 7. 访问某节点redis
 ```
 /usr/local/redis/bin/redis-cli -h 10.12.204.38 -p 7003 -c
 ```
 
-8. 查key
+### 8. 查key
 ```
 keys *
 ```
 
-9. 删key
+### 9. 删key
 ```
 del test1
 ```
 
-10. redis-trib 相关命令
+### 10. redis-trib 相关命令
 ```
 10-1 进入redis安装目录
 cd /usr/local/redis-3.2.8/src
@@ -63,7 +63,7 @@ redis-cli -c -p 7000
 set test ok
 ```
 
-11. 重建redis集群
+### 11. 重建redis集群
 
 11-1 关闭各个节点
 ```
