@@ -62,3 +62,25 @@ cd /usr/local/redis-3.2.8/src
 redis-cli -c -p 7000
 set test ok
 ```
+
+11. 重建redis集群
+
+11-1 关闭各个节点
+```
+redis-cli -h 10.12.204.37 -p 7000 shutdown
+redis-cli -h 10.12.204.37 -p 7001 shutdown
+redis-cli -h 10.12.204.37 -p 7002 shutdown
+redis-cli -h 10.12.204.38 -p 7004 shutdown
+redis-cli -h 10.12.204.38 -p 7005 shutdown
+redis-cli -h 10.12.204.38 -p 7006 shutdown
+```
+
+11-2 删除以下文件
+```
+rm -rf /usr/local/redis_cluster/700*/appendonly.aof /usr/local/redis_cluster/700*/dump.rdb /usr/local/redis_cluster/700*/nodes.conf
+```
+
+11-3 重新create集群
+```
+/usr/local/redis-3.2.8/src/redis-trib.rb create --replicas 1 10.12.204.37:7000 10.12.204.37:7001 10.12.204.37:7002 10.12.204.38:7003 10.12.204.38:7004 10.12.204.38:7005
+```
