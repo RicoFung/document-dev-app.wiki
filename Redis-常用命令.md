@@ -61,6 +61,9 @@ cd /usr/local/redis-3.2.8/src
 10-4 测试
 redis-cli -c -p 7000
 set test ok
+
+10-5 添加从节点 slave-node（下为：7002 作为 7003 的从节点，master-id 为 7003 的 节点id）
+/usr/local/redis-3.2.8/src/redis-trib.rb add-node --slave --master-id 08ebeaa2f243346a331354ce1311e13cab1713fd 10.12.204.37:7002 10.12.204.38:7003
 ```
 
 ### 11. 重建redis集群
