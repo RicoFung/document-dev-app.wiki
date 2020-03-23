@@ -47,6 +47,12 @@ keys *
 del test1
 ```
 
+### 9-1. 集群批量删除key
+每个节点执行一次以下命令：
+```
+redis-cli -h 10.12.204.41 -p 7002 --scan --pattern "SSOService_*" | xargs -L 1 redis-cli -h 10.12.204.41 -p 7002 DEL
+```
+
 ### 10. redis-trib 相关命令
 ```
 10-1 进入redis安装目录
