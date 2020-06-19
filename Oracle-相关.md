@@ -68,3 +68,12 @@ END;
  dbms_scheduler.run_job('refresh_pos_sale_for_month_job',TRUE); -- true代表同步执行
  end;
 ```
+
+```
+-- 修改连接数
+alter system set processes = 500 scope = spfile;
+alter system set sessions = 784 scope = spfile;
+alter system set open_cursors = 4000 scope = spfile;
+alter system set cursor_sharing = 'SIMILAR' scope = spfile;
+alter system set session_cached_cursors = 100 scope = spfile;
+```
