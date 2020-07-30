@@ -1,10 +1,10 @@
 # 一. 笔记
-### 查看本地已有分支情况
+### 1.1 查看本地已有分支情况
 ```
 git branch -a
 ```
 
-### 一步输入账号密码clone项目
+### 1.2 一步输入账号密码clone项目
 格式：
 ```
 git clone https://账号:密码@地址
@@ -14,7 +14,7 @@ git clone https://账号:密码@地址
 git clone https://username:password@github.com/UserName/Demo.git
 ```
 
-### 拉取远程分支并创建本地分支
+### 1.3 拉取远程分支并创建本地分支
 格式：
 ```
 git checkout -b 本地分支名 origin/远程分支名
@@ -24,7 +24,7 @@ git checkout -b 本地分支名 origin/远程分支名
 git checkout -b ztf_dev_business_monitoring origin/ztf_dev_business_monitoring
 ```
 
-###  查看本地已有分支情况
+###  1.4 查看本地已有分支情况
 ```
 git branch -a
 ```
@@ -40,7 +40,7 @@ git branch -a
 
 ```
 
-### 拉取更新远程分支列表
+### 1.5 拉取更新远程分支列表
 ```
 git remote update origin --prune
 ```
@@ -49,17 +49,17 @@ git remote update origin --prune
 git fetch
 ```
 
-### 刷新本地仓库与远程仓库的保持这些改动的同步
+### 1.6 刷新本地仓库与远程仓库的保持这些改动的同步
 ```
 git remote prune origin
 ```
 
-### 本地分支关联远程分支
+### 1.7 本地分支关联远程分支
 ```
 git branch --set-upstream-to=origin/远程分支名称
 ```
 
-### 远程仓库相关命令
+### 1.8 远程仓库相关命令
 ```
 ##################################################
 # 检出仓库：
@@ -97,8 +97,37 @@ git pull [remoteName] [localBranchName]
 git push [remoteName] [localBranchName]
 ```
 
+###  1.9 一个项目使用多个远程仓库
+#### 方式1：
+
+修改当前远程仓库地址：
+```
+【格式】：
+git remote set-url [now_origin_name] [remote_url]
+【例子】：
+git remote set-url --add origin https://github.com/RicoFung/chok-parent.git
+```
+
+#### 方式2：
+
+添加新远程仓库：
+```
+【格式】：
+git remote add [new_origin_name] [remote_url]
+【例子】：
+git remote add origin-github https://github.com/RicoFung/chok-parent.git
+```
+查看远程仓库地址：
+```
+git remote -v
+```
+使用sourcetree推送：
+```
+【设置】-> 【远程仓库】
+```
+
 # 二. 应用场景
-## 将本地工程push到远程(Github)
+## 2.1 将本地工程push到远程(Github)
 ```
 ##################################################
 # 创建文件
@@ -132,7 +161,7 @@ git remote add origin https://账号:密码@地址
 git push -u origin master
 ```
 
-## 将本地工程push到远程(Gitlab)
+## 2.2 将本地工程push到远程(Gitlab)
 ```
 cd existing_folder
 git init
@@ -143,7 +172,7 @@ git push -u origin master
 ```
 
 
-## 分支合并
+## 2.3 分支合并
 ```
 git checkout branch_a
 
@@ -158,7 +187,7 @@ git checkout branch_a
 git merge branch_b
 ```
 
-## 强制分支覆盖(不解决冲突)
+## 2.4 强制分支覆盖(不解决冲突)
 ```
 # 切换至master分支
 git checkout master
@@ -170,7 +199,7 @@ git reset --hard origin/develop
 git push -f
 ```
 
-## 本地创建远程分支
+## 2.5 本地创建远程分支
 ```
 # 根据本地master分支创建新本地分支release
 git checkout -b release origin/master
