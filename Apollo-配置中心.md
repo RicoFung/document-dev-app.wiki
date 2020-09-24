@@ -1,4 +1,4 @@
-# WINDOWS下启动
+# Windows下启动
 
 快速开始:
 
