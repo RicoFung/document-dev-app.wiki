@@ -1,4 +1,8 @@
 ```
+top -H -p [PID]
+```
+
+```
 printf "%x\n" [tid]
 ```
 
