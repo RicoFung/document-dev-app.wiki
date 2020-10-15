@@ -1,7 +1,7 @@
 # 參考資料
-[https://www.hutool.cn/docs/#/core/%E5%B7%A5%E5%85%B7%E7%B1%BB/%E5%94%AF%E4%B8%80ID%E5%B7%A5%E5%85%B7-IdUtil](https://www.hutool.cn/docs/#/core/%E5%B7%A5%E5%85%B7%E7%B1%BB/%E5%94%AF%E4%B8%80ID%E5%B7%A5%E5%85%B7-IdUtil)
+[1. hutool](https://www.hutool.cn/docs/#/core/%E5%B7%A5%E5%85%B7%E7%B1%BB/%E5%94%AF%E4%B8%80ID%E5%B7%A5%E5%85%B7-IdUtil)
 
-[https://developer.aliyun.com/article/772913](https://developer.aliyun.com/article/772913)
+[2. aliyun](https://developer.aliyun.com/article/772913)
 
 # SnowFlake.java
 
