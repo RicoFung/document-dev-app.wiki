@@ -1,4 +1,4 @@
-# frp-服务端配置（Linux)
+# 一. frp-服务端配置（Linux)
 ## 1. 编辑frps.ini
 ```
 [common]
@@ -42,7 +42,17 @@ vhost_http_port = 8444 #对应客户端应用端口
     }
 ```
 
-# frp-客户端配置（widnows)
+## 4. 测试Nginx配置
+```
+/usr/local/nginx/sbin/nginx -t
+```
+
+## 5. 重启Nginx
+```
+/usr/local/nginx/sbin/nginx -s reload
+```
+
+# 二. frp-客户端配置（widnows)
 ## 1. 编辑 frpc.ini
 ```
 [common]
@@ -64,4 +74,9 @@ remote_port = 6000
 ## 2. 启动客户端
 ```
 frpc.exe -c frpc.ini
+```
+
+# 三. 外网访问
+```
+http://oauth.ricofung.cn:7000/
 ```
