@@ -7,8 +7,15 @@ vhost_http_port = 8444 #对应客户端应用端口
 ```
 
 ## 2. 启动服务端
+前台：
 ```
 ./frps -c frps.ini
+```
+或
+
+后台：
+```
+nohup ./frps -c frps.ini >/dev/null 2>&1 &
 ```
 
 ## 3. Nginx配置
