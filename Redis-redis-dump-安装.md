@@ -1,3 +1,5 @@
+# 【参考】：[https://www.cnblogs.com/xiaodf/p/10917278.html](https://www.cnblogs.com/xiaodf/p/10917278.html)
+
 ## 1. 系统环境
 ```
 [root@ECNGZVLPOS301S ~]# cat /etc/redhat-release 
