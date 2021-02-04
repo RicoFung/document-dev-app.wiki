@@ -98,7 +98,7 @@ rm -rf /usr/local/redis_cluster/700*/appendonly.aof /usr/local/redis_cluster/700
 ```
 redis-cli --cluster create 10.12.204.41:7000 10.12.204.41:7001 10.12.204.41:7002 10.12.204.42:7003 10.12.204.42:7004 10.12.204.42:7005 --cluster-replicas 1
 ```
-集群检查
+5.x 集群检查
 ```
 redis-cli --cluster check 10.12.204.41:7000
 ```
