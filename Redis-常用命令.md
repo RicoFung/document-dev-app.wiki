@@ -109,10 +109,39 @@ redis-cli --cluster check 10.12.204.41:7000
 ```
 #! /bin/bash
 
+#####################################
+# Verify that the file exists
+#####################################
+if [ ! -f $3-data.txt ]; then
+    echo "[info] file:$3-data.txt creating... "
+    touch $3-data.txt
+    if [ $? -eq 0 ]; then
+    	echo "[info] file:$3-data.txt create success !"
+    else
+    	echo "[error] file:$3-data.txt create fail !"
+    	exit 1
+    fi
+    chmod 755 $3-data.txt
+fi
+
+#####################################
+# Write data to file
+#####################################
+echo "[info] data inserting ..."
 for i in `seq $1 $2`
 do
-        echo "SET K$3-$i V$3-$i-CONTENT" >> /home/redis_test/$3-data.txt
+	echo "SET K$3-$i V$3-$i-datadatadatadatadatadatadatadatadatadata" >> /home/redis_test/$3-data.txt 
 done
+
+#####################################
+# Verify the success of writing data
+#####################################
+if [ $? -eq 0 ]; then
+	echo "[info] data insert success !"
+else
+	echo "[error] data insert fail !"
+	exit 1
+fi
 ```
 
 12-2 调用脚本
