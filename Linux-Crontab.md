@@ -1,3 +1,8 @@
+重启cron service
+```
+service crond restart
+```
+
 查看cron执行日志
 ```
 tail -f /var/log/cron
