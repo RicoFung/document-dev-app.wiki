@@ -126,6 +126,20 @@ git remote -v
 【设置】-> 【远程仓库】
 ```
 
+### 1.10 删除远程tag
+1. 获取 tag 列表
+```
+git tag
+```
+2. 删除 tag
+```
+git tag -d [tag name]
+```
+3. 提交删除 tag
+```
+git push origin :[tag name]
+```
+
 # 二. 应用场景
 ## 2.1 将本地工程push到远程(Github)
 ```
