@@ -153,3 +153,16 @@ fi
 ```
 cat 7000-data.txt | redis-cli -h 10.12.204.41 -p 7000 --pipe
 ```
+
+13 启动集群
+```
+cd /home/redis_cluster/7000
+/usr/local/redis-3.2.8/src/redis-server redis.conf
+#/usr/local/redis/bin/redis-server redis.conf
+cd /home/redis_cluster/7001
+/usr/local/redis-3.2.8/src/redis-server redis.conf
+#/usr/local/redis/bin/redis-server redis.conf
+cd /home/redis_cluster/7002
+/usr/local/redis-3.2.8/src/redis-server redis.conf
+#/usr/local/redis/bin/redis-server redis.conf
+```
