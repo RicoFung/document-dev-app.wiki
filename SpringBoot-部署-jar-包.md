@@ -18,5 +18,4 @@ cmd
 java -jar ./XXX.jar
 ```
 
-【注意】
-项目内必须去掉除 Application.java 外所有的main函数
+【注意：项目内必须去掉除 Application.java 外所有的main函数】
