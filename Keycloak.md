@@ -23,3 +23,8 @@ https://www.keycloak.org/docs/latest/server_admin/#creating-the-account-remotely
 [root@ECNGZVLAPM201U bin]# export KEYCLOAK_ADMIN_PASSWORD=123
 [root@ECNGZVLAPM201U bin]# ./kc.sh start-dev
 ```
+
+## 指定端口
+```
+ bin/kc.sh start-dev --http-port=9090
+```
