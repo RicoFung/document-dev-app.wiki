@@ -1,3 +1,6 @@
+## ENDPOINTS
+http://keycloakhost:9090/realms/realm_test_01/.well-known/openid-configuration
+
 ## 获取JWT
 ```
 POST /realms/realm_test_01/protocol/openid-connect/token HTTP/1.1
