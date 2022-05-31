@@ -1,6 +1,7 @@
 ## ENDPOINTS
 http://keycloakhost:9090/realms/realm_test_01/.well-known/openid-configuration
 
+# PASSWORD
 ## 获取JWT
 ```
 POST /realms/realm_test_01/protocol/openid-connect/token HTTP/1.1
@@ -30,4 +31,32 @@ https://www.keycloak.org/docs/latest/server_admin/#creating-the-account-remotely
 ## 指定端口
 ```
  bin/kc.sh start-dev --http-port=9090
+```
+
+# PKCE
+## 获取authorization_code
+### 注意：不能使用ajax，只能用location.href
+```
+http://keycloakhost:9090/realms/realm_test_01/protocol/openid-connect/auth
+?client_id=client_test_03
+&code_challenge={{code_challenge}}
+&code_challenge_method=S256
+&redirect_uri={{redirect_uri}}
+&response_type=code
+&scope=openid
+```
+
+## 返回authorization_code
+```
+{{redirect_uri}}?session_state=468df0aa-52c8-44a5-9b6e-5a8bcc77a8c4&code={{code}}
+```
+
+## 获取JWT
+```
+http://keycloakhost:9090/realms/realm_test_01/protocol/openid-connect/token
+?client_id=client_test_03
+&code={{code}}
+&code_verifier={{code_verifier}}
+&grant_type=authorization_code
+&redirect_uri={{redirect_uri}}
 ```
