@@ -1,4 +1,4 @@
-## ENDPOINTS
+# ENDPOINTS
 http://keycloakhost:9090/realms/realm_test_01/.well-known/openid-configuration
 
 # PASSWORD
