@@ -35,7 +35,7 @@ client_id={{client_id}}&grant_type=refresh_token&refresh_token={{refresh_token}}
 ```
 
 ## 3.2 PKCE
-### _获取authorization_code（注意：不能使用ajax，只能用location.href）_
+### _获取 authorization_code（注意：不能使用 ajax，只能用 location.href）_
 ```
 http://keycloakhost:9090/realms/realm_test_01/protocol/openid-connect/auth
 ?client_id=client_test_03
