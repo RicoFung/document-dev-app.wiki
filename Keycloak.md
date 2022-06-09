@@ -46,7 +46,7 @@ http://keycloakhost:9090/realms/realm_test_01/protocol/openid-connect/auth
 &scope=openid
 ```
 
-### _返回authorization_code_
+### _返回 authorization_code_
 ```
 {{redirect_uri}}?session_state=468df0aa-52c8-44a5-9b6e-5a8bcc77a8c4&code={{code}}
 ```
