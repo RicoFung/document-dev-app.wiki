@@ -140,6 +140,12 @@ git tag -d [tag name]
 git push origin :[tag name]
 ```
 
+### 1.11 撤销本地commit
+```
+git reset --soft HEAD^
+```
+https://www.cnblogs.com/lfxiao/p/9378763.html
+
 # 二. 应用场景
 ## 2.1 将本地工程push到远程(Github)
 ```
