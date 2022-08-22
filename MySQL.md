@@ -13,7 +13,8 @@ SELECT table_schema,
        DATA_LENGTH,
 			 MAX_DATA_LENGTH,
 			 DATA_FREE
-FROM   TABLES
+FROM   information_schema.TABLES
+WHERE table_schema = 'mid'
 ORDER  BY data_length + index_length DESC
 LIMIT  10;
 ```
