@@ -64,6 +64,8 @@
 　　　　　　如果不将 nohup 命令的输出重定向，输出将附加到当前目录的 nohup.out 文件中。
 
 21. 重定向 #1:标准输出；2：错误输出；如 sh test.sh > res.out 2>&1 ，将标准错误输出重定向到标准输出，标准输出又重定向到res.out. 1>&-关闭标准输出。
+
+22. chown [user] -R /data/app/prod/[directory]，授予用户[user]目录[directory]权限
 ```
 
 ```
