@@ -146,6 +146,12 @@ git reset --soft HEAD^
 ```
 https://www.cnblogs.com/lfxiao/p/9378763.html
 
+```
+git revert <ID>
+```
+https://www.51cto.com/article/678497.html
+
+
 # 二. 应用场景
 ## 2.1 将本地工程push到远程(Github)
 ```
