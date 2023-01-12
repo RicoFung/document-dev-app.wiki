@@ -18,7 +18,10 @@ Welcome to the nginx-redis-tomcat7 wiki
 * `# tar -zxvf zlib-1.xx.xx.tar.gz -C /home/nginx/`      **_解压zlib 至 /home/nginx/ 目录下_**
 * `# tar -zxvf openssl-1.xx.xx.tar.gz -C /home/nginx/`   **_解压openssl 至 /home/nginx/ 目录下_**
 * `# cd nginx-1.xx.xx` _进入安装目录_
-* `# ./configure --prefix=/usr/local/nginx --with-http_stub_status_module --with-http_ssl_module --with-http_sub_module --with-zlib=../zlib-1.2.11 --with-pcre=../pcre-8.40 --with-openssl=../openssl-1.1.0e`      **_指定安装到/usr/local/nginx目录下，可用./configure –help查看需要哪些编译参数_**
+* `# ./configure --prefix=/usr/local/nginx --with-http_stub_status_module --with-http_ssl_module --with-http_sub_module --with-zlib=../zlib-1.2.11 --with-pcre=../pcre-8.40 --with-openssl=../openssl-1.1.0e`      
+或
+* `# ./configure --prefix=/usr/local/nginx --with-http_stub_status_module --with-http_sub_module --with-zlib=../zlib-1.2.13 --with-pcre=../pcre2-10.42`
+**_指定安装到/usr/local/nginx目录下，可用./configure –help查看需要哪些编译参数_**
 * `# make`
 * `# make install`
 * `# ll /usr/local/nginx/`                **_查看是否安装成功_**
