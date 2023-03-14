@@ -8,7 +8,20 @@
 
 [https://blog.csdn.net/redamancy_0227/article/details/120991752](https://blog.csdn.net/redamancy_0227/article/details/120991752)
 
-# 2. 安装 K8S
+# 2. 安装 socat
+
+参考地址：
+
+[http://www.dest-unreach.org/socat/](http://www.dest-unreach.org/socat/)
+
+[https://blog.csdn.net/qq_45445740/article/details/126049871](https://blog.csdn.net/qq_45445740/article/details/126049871)
+
+# 3. 安装 conntrack
+
+
+
+
+# 4. 安装 K8S
 
 参考地址：
 
