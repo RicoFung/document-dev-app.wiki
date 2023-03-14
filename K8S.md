@@ -14,6 +14,11 @@
 
 [https://kubesphere.io/docs/v3.3/quick-start/all-in-one-on-linux/](https://kubesphere.io/docs/v3.3/quick-start/all-in-one-on-linux/)
 
+安装 EPEL 软件源
+```
+yum install epel-release
+```
+
 ```
 tar -zxvf kubekey-v3.0.7-linux-amd64.tar.gz
 ```
