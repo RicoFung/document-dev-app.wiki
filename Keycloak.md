@@ -15,9 +15,9 @@ https://www.keycloak.org/docs/latest/server_admin/#creating-the-account-remotely
 ```
 /home/keycloak-22.0.3/bin/kc.sh start-dev \
 --db mysql \
---db-url jdbc:mysql://ip:3306/keycloak?useSSL=false \
---db-username [username] \
---db-password [password] \
+--db-url jdbc:mysql://{ip}:3306/keycloak?useSSL=false \
+--db-username {username} \
+--db-password {password} \
 --db-driver com.mysql.jdbc.Driver \
 --http-port 9090
 ```
