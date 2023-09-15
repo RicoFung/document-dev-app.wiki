@@ -11,6 +11,17 @@ https://www.keycloak.org/docs/latest/server_admin/#creating-the-account-remotely
  bin/kc.sh start-dev --http-port=9090
 ```
 
+### _指定数据库+端口_
+```
+/home/keycloak-22.0.3/bin/kc.sh start-dev \
+--db mysql \
+--db-url jdbc:mysql://ip:3306/keycloak?useSSL=false \
+--db-username [username] \
+--db-password [password] \
+--db-driver com.mysql.jdbc.Driver \
+--http-port 9090
+```
+
 # 2. ENDPOINTS
 http://keycloakhost:9090/realms/realm_test_01/.well-known/openid-configuration
 
