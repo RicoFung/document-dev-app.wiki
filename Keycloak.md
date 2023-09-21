@@ -11,14 +11,15 @@ https://www.keycloak.org/docs/latest/server_admin/#creating-the-account-remotely
  bin/kc.sh start-dev --http-port=9090
 ```
 
-### _指定数据库+端口_
+### _指定数据库+端口+日志_
 ```
 /home/keycloak-22.0.3/bin/kc.sh start-dev \
 --db mysql \
 --db-url jdbc:mysql://{ip}:3306/keycloak?useSSL=false \
 --db-username {username} \
 --db-password {password} \
---http-port 9090
+--http-port 9090 \
+--log-level="INFO,org.hibernate.SQL:debug,com.example.spi.CustomUserStorageProvider:debug"
 ```
 
 # 2. ENDPOINTS
